@@ -436,9 +436,9 @@ function connectLive() {
   updateMarketPrices();
 
   // Automatically update every 5 seconds
-  window.marketPollingTimer = setInterval(
+ window.marketPollingTimer = setInterval(
   updateMarketPrices,
-  1000
+  5000
 );
   
   
