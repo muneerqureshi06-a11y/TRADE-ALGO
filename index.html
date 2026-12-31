@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADE ALGO | Smart Trading Signals</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#f4f7f5;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #20372a}
+.logo{font-size:25px;font-weight:800;color:#20d477}
+nav a{color:#bbb;text-decoration:none;margin-left:16px;font-size:13px}
+.hero{padding:65px 7% 40px;text-align:center}
+.tag{color:#20d477;font-size:13px}
+h1{font-size:42px;margin:18px 0}
+h1 span{color:#20d477}
+p{color:#9ca9a1;line-height:1.7}
+.btn{background:#19c76d;color:#06150c;padding:13px 24px;border:0;border-radius:7px;font-weight:bold;margin-top:18px}
+.container{padding:25px 6%}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#111b15;border:1px solid #263d2e;border-radius:12px;padding:19px}
+.card h3{margin-top:0}
+.value{font-size:24px;font-weight:bold;color:#20d477}
+.muted{color:#8e9b92;font-size:13px}
+.signal{display:flex;justify-content:space-between;align-items:center}
+.buy{color:#20d477;font-weight:bold}
+footer{text-align:center;padding:30px;color:#77877d;border-top:1px solid #20372a;margin-top:40px}
+@media(max-width:600px){h1{font-size:32px}nav a{margin-left:7px;font-size:11px}.cards{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TRADE ALGO</div>
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#bots">Bots</a>
+<a href="#signals">Signals</a>
+</nav>
+</header>
+<section class="hero">
+<div class="tag">AI POWERED TRADING PLATFORM</div>
+<h1>Trade Smarter.<br><span>Trade with Intelligence.</span></h1>
+<p>Smart Crypto Market Analysis, Trading Signals and Risk Management in One Place.</p>
+<button class="btn" onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">Explore Dashboard</button>
+</section>
+<section class="container" id="dashboard">
+<h2>Market Dashboard</h2>
+<div class="cards">
+<div class="card"><div class="muted">Market Status</div><div class="value">READY</div></div>
+<div class="card"><div class="muted">Active Signals</div><div class="value">--</div></div>
+<div class="card"><div class="muted">Trading Bots</div><div class="value">05</div></div>
+<div class="card"><div class="muted">Market Scanner</div><div class="value">READY</div></div>
+</div>
+</section>
+<section class="container" id="bots">
+<h2>Our Trading Bots</h2>
+<div class="cards">
+<div class="card"><h3>BTC Momentum</h3><p>Bitcoin trend analysis.</p><span class="muted">5 Minute Strategy</span></div>
+<div class="card"><h3>Crypto Trend</h3><p>Market trend detection.</p><span class="muted">15 Minute Strategy</span></div>
+<div class="card"><h3>Dip Scalper</h3><p>Short-term pullback setups.</p><span class="muted">Scalping Strategy</span></div>
+<div class="card"><h3>Swing Trader</h3><p>Higher timeframe analysis.</p><span class="muted">4 Hour Strategy</span></div>
+</div>
+</section>
+<section class="container" id="signals">
+<h2>Trading Signals</h2>
+<div class="card signal">
+<div><h3>BTC / USDT</h3><div class="muted">Waiting for live market connection</div></div>
+<div class="buy">NO SIGNAL</div>
+</div>
+<p class="muted">Live prices and trading signals will appear after market API and trading engine integration.</p>
+</section>
+<footer>© 2026 TRADE ALGO | Smart Trading Platform</footer>
+</body>
+</html>
