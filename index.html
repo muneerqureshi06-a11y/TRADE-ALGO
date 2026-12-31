@@ -367,98 +367,97 @@ let reconnectTimer=null;
 
 
 
+
 function connectLive() {
   if (socket && (
     socket.readyState === WebSocket.OPEN ||
     socket.readyState === WebSocket.CONNECTING
   )) return;
 
-  // 1. Initial market data from Binance Futures
-  fetch("https://fapi.binance.com/fapi/v1/ticker/24hr")
-    .then(response => {
-      if (!response.ok) {
-        throw new Error("Binance REST API Error");
-      }
-      return response.json();
-    })
-    .then(data => {
-      data.forEach(d => {
-        if (!marketData[d.symbol]) return;
+  // Visible diagnostic panel
+  let debugBox = document.getElementById("wsDebug");
 
-        marketData[d.symbol].price = d.lastPrice;
-        marketData[d.symbol].change = d.priceChangePercent;
-        marketData[d.symbol].volume = d.quoteVolume;
-      });
+  if (!debugBox) {
+    debugBox = document.createElement("div");
+    debugBox.id = "wsDebug";
+    debugBox.style.cssText =
+      "position:fixed;bottom:12px;right:10px;z-index:99999;" +
+      "background:#111;color:#00ff88;padding:12px;" +
+      "border:1px solid #00ff88;border-radius:8px;" +
+      "font-size:13px;max-width:90%;";
+    document.body.appendChild(debugBox);
+  }
 
+  debugBox.textContent = "Connecting to Binance...";
+
+  // Initial REST price
+  fetch("https://fapi.binance.com/fapi/v1/ticker/24hr?symbol=BTCUSDT")
+    .then(r => r.json())
+    .then(d => {
+      marketData.BTCUSDT.price = d.lastPrice;
+      marketData.BTCUSDT.change = d.priceChangePercent;
+      marketData.BTCUSDT.volume = d.quoteVolume;
       renderMarket();
-      document.getElementById("dataStatus").textContent = "LIVE";
-      console.log("INITIAL MARKET DATA LOADED");
     })
-    .catch(error => {
-      console.error("REST API ERROR:", error);
-    });
+    .catch(e => console.error("REST:", e));
 
-  // 2. Binance Futures WebSocket
-  const streams = symbols.map(
-    s => s.toLowerCase() + "@ticker"
+  // Single BTC live stream test
+  socket = new WebSocket(
+    "wss://fstream.binance.com/ws/btcusdt@ticker"
   );
 
-  const url =
-    "wss://fstream.binance.com/stream?streams=" +
-    streams.join("/");
-
-  socket = new WebSocket(url);
+  let messageCount = 0;
 
   socket.onopen = () => {
-    console.log("WEBSOCKET OPENED");
-
     document.getElementById("connection").textContent =
       "● LIVE CONNECTED";
 
-    document.getElementById("connection").classList.add("connected");
+    debugBox.textContent = "Connected. Waiting for live messages...";
   };
 
   socket.onmessage = event => {
-    console.log("MESSAGE RECEIVED");
-
     try {
-      const packet = JSON.parse(event.data);
-      const d = packet.data || packet;
+      const d = JSON.parse(event.data);
 
-      if (!d.s || !marketData[d.s]) return;
+      if (d.s !== "BTCUSDT") return;
 
-      marketData[d.s].price = d.c;
-      marketData[d.s].change = d.P;
-      marketData[d.s].volume = d.q;
+      messageCount++;
+
+      marketData.BTCUSDT.price = d.c;
+      marketData.BTCUSDT.change = d.P;
+      marketData.BTCUSDT.volume = d.q;
 
       renderMarket();
 
       document.getElementById("dataStatus").textContent = "LIVE";
 
-    } catch (error) {
-      console.error("WEBSOCKET DATA ERROR:", error);
+      debugBox.textContent =
+        "BINANCE LIVE TEST\n" +
+        "Messages: " + messageCount + "\n" +
+        "BTC Price: " + d.c + "\n" +
+        "Last Update: " + new Date().toLocaleTimeString();
+
+    } catch (e) {
+      debugBox.textContent = "Data Error: " + e.message;
     }
   };
 
-  socket.onerror = error => {
-    console.error("WEBSOCKET ERROR:", error);
-
+  socket.onerror = () => {
+    debugBox.textContent = "WebSocket Error";
     document.getElementById("connection").textContent =
       "● CONNECTION ERROR";
   };
 
   socket.onclose = () => {
-    console.log("WEBSOCKET CLOSED");
-
+    debugBox.textContent = "Disconnected. Reconnecting...";
     document.getElementById("connection").textContent =
       "● RECONNECTING";
-
-    document.getElementById("connection").classList.remove("connected");
 
     clearTimeout(reconnectTimer);
     reconnectTimer = setTimeout(connectLive, 3000);
   };
 }
+  
   
 
 
