@@ -366,16 +366,19 @@ let socket=null;
 let reconnectTimer=null;
 
 
+
 function connectLive() {
   if (socket && (
     socket.readyState === WebSocket.OPEN ||
     socket.readyState === WebSocket.CONNECTING
   )) return;
 
-  // Step 1: Load initial prices from Binance Futures REST API
+  // 1. Initial market data from Binance Futures
   fetch("https://fapi.binance.com/fapi/v1/ticker/24hr")
     .then(response => {
-      if (!response.ok) throw new Error("Binance API error");
+      if (!response.ok) {
+        throw new Error("Binance REST API Error");
+      }
       return response.json();
     })
     .then(data => {
@@ -389,12 +392,13 @@ function connectLive() {
 
       renderMarket();
       document.getElementById("dataStatus").textContent = "LIVE";
+      console.log("INITIAL MARKET DATA LOADED");
     })
     .catch(error => {
-      console.error("REST API Error:", error);
+      console.error("REST API ERROR:", error);
     });
 
-  // Step 2: Connect live WebSocket
+  // 2. Binance Futures WebSocket
   const streams = symbols.map(
     s => s.toLowerCase() + "@ticker"
   );
@@ -406,16 +410,19 @@ function connectLive() {
   socket = new WebSocket(url);
 
   socket.onopen = () => {
+    console.log("WEBSOCKET OPENED");
+
     document.getElementById("connection").textContent =
       "● LIVE CONNECTED";
+
     document.getElementById("connection").classList.add("connected");
   };
 
   socket.onmessage = event => {
-    console.log("WEBSOCKET OPENED");
+    console.log("MESSAGE RECEIVED");
+
     try {
       const packet = JSON.parse(event.data);
-      console.log("LIVE TICK:", packet);
       const d = packet.data || packet;
 
       if (!d.s || !marketData[d.s]) return;
@@ -427,18 +434,22 @@ function connectLive() {
       renderMarket();
 
       document.getElementById("dataStatus").textContent = "LIVE";
+
     } catch (error) {
-      console.error("WebSocket Data Error:", error);
+      console.error("WEBSOCKET DATA ERROR:", error);
     }
   };
 
   socket.onerror = error => {
-    console.error("WebSocket Error:", error);
+    console.error("WEBSOCKET ERROR:", error);
+
     document.getElementById("connection").textContent =
       "● CONNECTION ERROR";
   };
 
   socket.onclose = () => {
+    console.log("WEBSOCKET CLOSED");
+
     document.getElementById("connection").textContent =
       "● RECONNECTING";
 
@@ -448,6 +459,7 @@ function connectLive() {
     reconnectTimer = setTimeout(connectLive, 3000);
   };
 }
+  
 
 
 function showPage(page){
