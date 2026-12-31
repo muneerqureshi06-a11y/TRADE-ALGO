@@ -412,6 +412,7 @@ function connectLive() {
   };
 
   socket.onmessage = event => {
+    console.log("WEBSOCKET OPENED");
     try {
       const packet = JSON.parse(event.data);
       console.log("LIVE TICK:", packet);
