@@ -414,6 +414,7 @@ function connectLive() {
   socket.onmessage = event => {
     try {
       const packet = JSON.parse(event.data);
+      console.log("LIVE TICK:", packet);
       const d = packet.data || packet;
 
       if (!d.s || !marketData[d.s]) return;
