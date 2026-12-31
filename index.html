@@ -1,73 +1,175 @@
 
-<script>
-const symbols = ["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT"];
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRADE ALGO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#eafff2;font-family:Arial,sans-serif;padding:18px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{color:#00e676;margin:8px 0;font-size:28px}
+.tag{color:#91a99a;font-size:13px}
+.status{color:#00e676;font-size:13px}
+.panel{background:#111a15;border:1px solid #24432f;border-radius:14px;padding:16px;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.stat{background:#111a15;border:1px solid #24432f;border-radius:12px;padding:15px}
+.stat b{display:block;color:#00e676;font-size:20px;margin-top:8px}
+h2{font-size:18px;margin:0 0 14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 7px;border-bottom:1px solid #26372d;font-size:13px}
+th{color:#91ad9b;font-size:11px}
+.price{font-weight:bold;color:#fff}
+.up{color:#00e676}
+.down{color:#ff6262}
+footer{color:#789082;font-size:12px;margin-top:20px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
 
-const coins = {};
-symbols.forEach(s => {
-  coins[s] = { price: "--", change: "0.00" };
+<header>
+<div>
+<h1>TRADE ALGO</h1>
+<div class="tag">Crypto Futures Trading Dashboard</div>
+</div>
+<div class="status" id="status">● CONNECTING...</div>
+</header>
+
+<div class="stats">
+<div class="stat"><div class="tag">MARKET</div><b>CRYPTO</b></div>
+<div class="stat"><div class="tag">EXCHANGE</div><b>BINANCE</b></div>
+<div class="stat"><div class="tag">TRADING MODE</div><b>FUTURES</b></div>
+<div class="stat"><div class="tag">DATA</div><b>LIVE</b></div>
+</div>
+
+<div class="panel">
+<h2>Live USDT Perpetual Market</h2>
+<div class="tag">Binance USDⓈ-M Futures | Live Trade Price</div>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>COIN</th><th>LIVE PRICE</th><th>24H CHANGE</th></tr></thead>
+<tbody id="market">
+<tr><td colspan="3">Connecting to Binance...</td></tr>
+</tbody>
+</table>
+</div>
+<footer id="updated">Waiting for live data...</footer>
+</div>
+
+<div class="panel">
+<h2>TRADE SIGNALS</h2>
+<p class="tag">Your trading signal engine will appear here.</p>
+<p>Signal Engine: Coming Soon</p>
+</div>
+
+<div class="panel">
+<h2>ABOUT TRADE ALGO</h2>
+<p class="tag">Live cryptocurrency market monitoring and trading analysis platform.</p>
+<p>Market Data: Binance Futures Public WebSocket</p>
+<p>Order Execution: Not Enabled</p>
+</div>
+
+<footer>TRADE ALGO © 2026 | Market data by Binance</footer>
+
+<script>
+const symbols=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT"];
+const coins={};
+
+symbols.forEach(s=>{
+coins[s]={price:null,change:null};
 });
 
-function renderMarket() {
-  document.getElementById("market").innerHTML = symbols.map(symbol => {
-    const coin = coins[symbol];
-    const change = Number(coin.change);
+function renderMarket(){
+document.getElementById("market").innerHTML=symbols.map(symbol=>{
+const c=coins[symbol];
+const change=Number(c.change);
+const price=c.price===null?"Loading...":
+Number(c.price).toLocaleString("en-US",{
+minimumFractionDigits:2,
+maximumFractionDigits:8
+});
 
-    return `<tr>
-      <td><b>${symbol.replace("USDT","")}</b><span class="tag"> / USDT</span></td>
-      <td class="price">$${coin.price}</td>
-      <td class="${change >= 0 ? "up" : "down"}">
-        ${change >= 0 ? "+" : ""}${change.toFixed(2)}%
-      </td>
-    </tr>`;
-  }).join("");
+return `<tr>
+<td><b>${symbol.replace("USDT","")}</b><span class="tag"> / USDT</span></td>
+<td class="price">$${price}</td>
+<td class="${change>=0?"up":"down"}">
+${c.change===null?"--":(change>=0?"+":"")+change.toFixed(2)+"%"}
+</td>
+</tr>`;
+}).join("");
 }
 
-function connectLive() {
-  const streams = symbols.flatMap(s => {
-    const name = s.toLowerCase();
-    return [name + "@trade", name + "@ticker"];
-  });
+let socket=null;
+let reconnectTimer=null;
 
-  const url = "wss://fstream.binance.com/stream?streams=" + streams.join("/");
-  const ws = new WebSocket(url);
+function connectLive(){
+if(socket && (socket.readyState===WebSocket.OPEN ||
+socket.readyState===WebSocket.CONNECTING)) return;
 
-  ws.onopen = () => {
-    document.getElementById("status").textContent = "● LIVE CONNECTED";
-  };
+const streams=symbols.flatMap(s=>{
+const name=s.toLowerCase();
+return [name+"@trade",name+"@ticker"];
+});
 
-  ws.onmessage = event => {
-    const packet = JSON.parse(event.data);
-    const data = packet.data;
-    const symbol = data.s;
+const url="wss://fstream.binance.com/stream?streams="+streams.join("/");
+socket=new WebSocket(url);
 
-    if (!coins[symbol]) return;
+socket.onopen=()=>{
+document.getElementById("status").textContent="● LIVE CONNECTED";
+document.getElementById("status").style.color="#00e676";
+};
 
-    if (data.e === "trade") {
-      coins[symbol].price = Number(data.p).toLocaleString("en-US", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 8
-      });
-    }
+socket.onmessage=(event)=>{
+try{
+const packet=JSON.parse(event.data);
+const data=packet.data;
+const symbol=data.s;
 
-    if (data.e === "24hrTicker") {
-      coins[symbol].change = data.P;
-    }
+if(!coins[symbol])return;
 
-    renderMarket();
-    document.getElementById("updated").textContent =
-      "Last live update: " + new Date().toLocaleTimeString();
-  };
+if(data.e==="trade"){
+coins[symbol].price=data.p;
+}
 
-  ws.onerror = () => {
-    document.getElementById("status").textContent = "Connection error";
-  };
+if(data.e==="24hrTicker"){
+coins[symbol].change=data.P;
+}
 
-  ws.onclose = () => {
-    document.getElementById("status").textContent = "Reconnecting...";
-    setTimeout(connectLive, 2000);
-  };
+renderMarket();
+
+document.getElementById("updated").textContent=
+"Last live update: "+new Date().toLocaleTimeString();
+
+}catch(error){
+console.error("Data error:",error);
+}
+};
+
+socket.onerror=()=>{
+document.getElementById("status").textContent="● CONNECTION ERROR";
+document.getElementById("status").style.color="#ff6262";
+};
+
+socket.onclose=()=>{
+document.getElementById("status").textContent="● RECONNECTING...";
+document.getElementById("status").style.color="#ffc107";
+if(reconnectTimer)clearTimeout(reconnectTimer);
+reconnectTimer=setTimeout(connectLive,3000);
+};
 }
 
 renderMarket();
 connectLive();
+
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden){
+if(!socket || socket.readyState===WebSocket.CLOSED){
+connectLive();
+}
+}
+});
 </script>
+</body>
+</html>
