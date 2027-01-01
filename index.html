@@ -972,6 +972,47 @@ async function testSupabaseConnection() {
     alert("SUPABASE CONNECTION ERROR: " + error.message);
   }
 }
+  // ===================================
+// SAVE TRADING SIGNAL TO SUPABASE
+// ===================================
+
+async function saveSignalToSupabase(signalData) {
+  const supabaseUrl =
+    "https://ekikijvklwfqqykkplwd.supabase.co";
+
+  const supabaseKey =
+    "sb_publishable_FdbNUjYc38JtcifSONoq4g_EKXg987v";
+
+  try {
+    const response = await fetch(
+      supabaseUrl + "/rest/v1/signals",
+      {
+        method: "POST",
+        headers: {
+          apikey: supabaseKey,
+          Authorization: "Bearer " + supabaseKey,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal"
+        },
+        body: JSON.stringify(signalData)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    console.log(
+      "SIGNAL SAVED:",
+      signalData.bot_name,
+      signalData.symbol,
+      signalData.signal
+    );
+
+  } catch (error) {
+    console.error("SIGNAL SAVE ERROR:", error);
+  }
+}
 
 testSupabaseConnection();
 
