@@ -939,6 +939,42 @@ btn.addEventListener("click",()=>showPage(btn.dataset.go));
     </div>`
   );
 };
+
+// ===================================
+// SUPABASE DATABASE CONNECTION
+// ===================================
+
+async function testSupabaseConnection() {
+  const supabaseUrl = "https://ekikijvklwfqqykkplwd.supabase.co";
+
+  const supabaseKey = "sb_publishable_FdbNUjYc38JtcifSONoq4g_EKXg987v";
+
+  try {
+    const response = await fetch(
+      supabaseUrl + "/rest/v1/signals?select=id&limit=1",
+      {
+        headers: {
+          apikey: supabaseKey,
+          Authorization: "Bearer " + supabaseKey
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    console.log("SUPABASE CONNECTED SUCCESSFULLY");
+    alert("SUPABASE CONNECTED SUCCESSFULLY!");
+
+  } catch (error) {
+    console.error("SUPABASE ERROR:", error);
+    alert("SUPABASE CONNECTION ERROR: " + error.message);
+  }
+}
+
+testSupabaseConnection();
+
 renderBots();
 renderMarket();
 connectLive();
