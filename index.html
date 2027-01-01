@@ -652,10 +652,23 @@ async function runCryptoTrend() {
     const previous = window.cryptoTrendLastSignal || "WAIT";
 
     if (
-      selected.signal !== "WAIT" &&
-      selected.signal !== previous
-    ) {
-      playTradeAlgoSound();
+  selected.signal !== "WAIT" &&
+  selected.signal !== previous
+) {
+  playTradeAlgoSound();
+
+  saveSignalToSupabase({
+    symbol: selected.symbol,
+    bot_name: "Crypto Trend",
+    timeframe: "1H + 4H",
+    signal: selected.signal,
+    entry: selected.entry,
+    stop_loss: selected.sl,
+    target_1: selected.tp1,
+    target_2: selected.tp2,
+    rsi: selected.rsi,
+    status: "ACTIVE"
+  });
     }
 
     window.cryptoTrendLastSignal = selected.signal;
