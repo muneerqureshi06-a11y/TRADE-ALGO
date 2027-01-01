@@ -492,21 +492,22 @@ if (
   signal !== previousSignal
 ) {
   playTradeAlgoSound();
+
+  saveSignalToSupabase({
+    symbol: "BTCUSDT",
+    bot_name: "BTC Momentum",
+    timeframe: "5M + 15M",
+    signal: signal,
+    entry: entry,
+    stop_loss: sl,
+    target_1: tp1,
+    target_2: tp2,
+    rsi: rsi,
+    status: "ACTIVE"
+  });
 }
 
 window.tradeAlgoLastSignal = signal;
-    
-
-    window.tradeAlgoSignal = {
-      signal,
-      entry,
-      sl,
-      tp1,
-      tp2,
-      timeframe: "5M + 15M",
-      rsi,
-      updated: new Date().toLocaleTimeString()
-    };
 
     renderBots();
 
