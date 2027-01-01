@@ -738,6 +738,15 @@ document.querySelectorAll("[data-go]").forEach(btn=>{
 btn.addEventListener("click",()=>showPage(btn.dataset.go));
 });
 
+  window.onerror = function(message, source, line, column, error) {
+  document.body.insertAdjacentHTML(
+    "afterbegin",
+    `<div style="background:#ffdddd;color:#900;padding:15px;font-size:14px;position:relative;z-index:99999">
+      JAVASCRIPT ERROR: ${message}<br>
+      LINE: ${line}
+    </div>`
+  );
+};
 renderBots();
 renderMarket();
 connectLive();
