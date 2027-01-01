@@ -528,6 +528,162 @@ function startBTCMomentum() {
   );
 }
 
+async function runCryptoTrend() {
+  try {
+    const symbols = ["BTCUSDT", "ETHUSDT"];
+
+    async function analyzeCoin(symbol) {
+      const [oneResponse, fourResponse] = await Promise.all([
+        fetch(
+          `https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=1h&limit=100`,
+          { cache: "no-store" }
+        ),
+        fetch(
+          `https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=4h&limit=100`,
+          { cache: "no-store" }
+        )
+      ]);
+
+      if (!oneResponse.ok || !fourResponse.ok) {
+        throw new Error(symbol + " Binance API error");
+      }
+
+      const oneData = await oneResponse.json();
+      const fourData = await fourResponse.json();
+
+      const oneHour = oneData.slice(0, -1);
+      const fourHour = fourData.slice(0, -1);
+
+      const close1h = oneHour.map(c => Number(c[4]));
+      const close4h = fourHour.map(c => Number(c[4]));
+
+      const ema20_1h = calculateEMA(close1h, 20);
+      const ema50_1h = calculateEMA(close1h, 50);
+
+      const ema20_4h = calculateEMA(close4h, 20);
+      const ema50_4h = calculateEMA(close4h, 50);
+
+      const rsi = calculateRSI(close1h, 14);
+      const atr = calculateATR(oneHour, 14);
+
+      const price = close1h[close1h.length - 1];
+
+      const bullish =
+        ema20_1h.at(-1) > ema50_1h.at(-1) &&
+        ema20_4h.at(-1) > ema50_4h.at(-1);
+
+      const bearish =
+        ema20_1h.at(-1) < ema50_1h.at(-1) &&
+        ema20_4h.at(-1) < ema50_4h.at(-1);
+
+      let signal = "WAIT";
+
+      if (bullish && rsi >= 50 && rsi <= 68) {
+        signal = "BUY";
+      }
+
+      if (bearish && rsi >= 32 && rsi <= 50) {
+        signal = "SELL";
+      }
+
+      const entry = signal === "WAIT" ? null : price;
+
+      const sl = signal === "BUY"
+        ? entry - atr * 1.5
+        : signal === "SELL"
+          ? entry + atr * 1.5
+          : null;
+
+      const risk = sl === null ? null : Math.abs(entry - sl);
+
+      const tp1 = signal === "BUY"
+        ? entry + risk * 1.5
+        : signal === "SELL"
+          ? entry - risk * 1.5
+          : null;
+
+      const tp2 = signal === "BUY"
+        ? entry + risk * 2
+        : signal === "SELL"
+          ? entry - risk * 2
+          : null;
+
+      return {
+        symbol,
+        signal,
+        entry,
+        sl,
+        tp1,
+        tp2,
+        rsi,
+        timeframe: "1H + 4H"
+      };
+    }
+
+    const results = await Promise.all(
+      symbols.map(symbol => analyzeCoin(symbol))
+    );
+
+    const active = results.filter(
+      item => item.signal !== "WAIT"
+    );
+
+    let selected = {
+      signal: "WAIT",
+      symbol: "BTC / ETH",
+      entry: null,
+      sl: null,
+      tp1: null,
+      tp2: null,
+      rsi: null,
+      timeframe: "1H + 4H"
+    };
+
+    if (active.length === 1) {
+      selected = active[0];
+    } else if (
+      active.length === 2 &&
+      active[0].signal === active[1].signal
+    ) {
+      selected = active[0];
+    }
+
+    const previous = window.cryptoTrendLastSignal || "WAIT";
+
+    if (
+      selected.signal !== "WAIT" &&
+      selected.signal !== previous
+    ) {
+      playTradeAlgoSound();
+    }
+
+    window.cryptoTrendLastSignal = selected.signal;
+
+    window.cryptoTrendSignal = {
+      ...selected,
+      updated: new Date().toLocaleTimeString()
+    };
+
+    renderBots();
+
+  } catch (error) {
+    console.error("Crypto Trend Error:", error);
+  }
+}
+
+function startCryptoTrend() {
+  if (window.cryptoTrendTimer) {
+    clearInterval(window.cryptoTrendTimer);
+  }
+
+  runCryptoTrend();
+
+  window.cryptoTrendTimer = setInterval(
+    runCryptoTrend,
+    60000
+  );
+}
+
 
 
 function renderBots() {
@@ -568,22 +724,58 @@ function renderBots() {
     </div>
   `;
 
-  const otherBots = botList.slice(1).map(b => `
-    <div class="bot-card">
-      <div class="bot-name">${b[0]}</div>
-      <p class="bot-desc">${b[3]} · ${b[1]} · ${b[2]}</p>
-      <div class="bot-footer">
-        <span class="tag">SETUP MODE</span>
-        <span class="muted">Not trading</span>
-      </div>
+ 
+const trend = window.cryptoTrendSignal || {
+  signal: "WAIT",
+  symbol: "BTC / ETH",
+  entry: null,
+  sl: null,
+  tp1: null,
+  tp2: null,
+  rsi: null,
+  updated: "--"
+};
+
+const trendColor =
+  trend.signal === "BUY" ? "#16c784" :
+  trend.signal === "SELL" ? "#ea3943" : "#999";
+
+const trendCard = `
+  <div class="bot-card">
+    <div class="bot-name">Crypto Trend</div>
+    <p class="bot-desc">
+      ${trend.symbol} · 1H / 4H · EMA Trend
+    </p>
+
+    <div style="font-size:23px;font-weight:bold;color:${trendColor};margin:12px 0">
+      ${trend.signal}
     </div>
-  `).join("");
+
+    <div class="bot-desc">Entry: ${trend.entry === null ? "--" : "$" + price(trend.entry)}</div>
+    <div class="bot-desc">Stop Loss: ${trend.sl === null ? "--" : "$" + price(trend.sl)}</div>
+    <div class="bot-desc">Target 1: ${trend.tp1 === null ? "--" : "$" + price(trend.tp1)}</div>
+    <div class="bot-desc">Target 2: ${trend.tp2 === null ? "--" : "$" + price(trend.tp2)}</div>
+    <div class="bot-desc">RSI: ${trend.rsi === null ? "--" : trend.rsi.toFixed(1)}</div>
+    <div class="bot-desc">Updated: ${trend.updated || "--"}</div>
+  </div>
+`;
+
+const otherBots = botList.slice(2).map(b => `
+  <div class="bot-card">
+    <div class="bot-name">${b[0]}</div>
+    <p class="bot-desc">${b[3]} · ${b[1]} · ${b[2]}</p>
+    <div class="bot-footer">
+      <span class="tag">SETUP MODE</span>
+      <span class="muted">Not trading</span>
+    </div>
+  </div>
+`).join("");
+ 
 
   document.getElementById("dashboardBots").innerHTML =
-    btcCard + otherBots;
-
+    btcCard + trendCard + otherBots;
   document.getElementById("allBots").innerHTML =
-    btcCard + otherBots;
+    btcCard + trendCard + otherBots;
 }
   
 
@@ -751,6 +943,7 @@ renderBots();
 renderMarket();
 connectLive();
 startBTCMomentum();
+startCryptoTrend();
 </script>
 </body>
 </html>
