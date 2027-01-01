@@ -461,29 +461,41 @@ async function runBTCMomentum() {
     if (sell) signal = "SELL";
 
     const entry = close;
-    const sl = signal === "BUY"
-      ? entry - atr * 1.5
-      : entry + atr * 1.5;
+    
+const entry = signal === "WAIT" ? null : close;
 
-    const risk = Math.abs(entry - sl);
+const sl = signal === "BUY"
+  ? entry - atr * 1.5
+  : signal === "SELL"
+    ? entry + atr * 1.5
+    : null;
 
-    const tp1 = signal === "BUY"
-      ? entry + risk * 1.5
-      : entry - risk * 1.5;
+const risk = sl === null ? null : Math.abs(entry - sl);
 
-    const tp2 = signal === "BUY"
-      ? entry + risk * 2
-      : entry - risk * 2;
+const tp1 = signal === "BUY"
+  ? entry + risk * 1.5
+  : signal === "SELL"
+    ? entry - risk * 1.5
+    : null;
 
-    const signalKey = signal + "_" + last[0];
+const tp2 = signal === "BUY"
+  ? entry + risk * 2
+  : signal === "SELL"
+    ? entry - risk * 2
+    : null;
 
-    if (
-      signal !== "WAIT" &&
-      signalKey !== window.tradeAlgoLastAlert
-    ) {
-      window.tradeAlgoLastAlert = signalKey;
-      playTradeAlgoSound();
-    }
+// Alert only when signal changes
+const previousSignal = window.tradeAlgoLastSignal || "WAIT";
+
+if (
+  (signal === "BUY" || signal === "SELL") &&
+  signal !== previousSignal
+) {
+  playTradeAlgoSound();
+}
+
+window.tradeAlgoLastSignal = signal;
+    
 
     window.tradeAlgoSignal = {
       signal,
@@ -542,10 +554,10 @@ function renderBots() {
         ${s.signal}
       </div>
 
-      <div class="bot-desc">Entry: $${price(s.entry)}</div>
-      <div class="bot-desc">Stop Loss: $${price(s.sl)}</div>
-      <div class="bot-desc">Target 1: $${price(s.tp1)}</div>
-      <div class="bot-desc">Target 2: $${price(s.tp2)}</div>
+      <div class="bot-desc">Entry: ${s.entry === null ? "--" : "$" + price(s.entry)}</div>
+<div class="bot-desc">Stop Loss: ${s.sl === null ? "--" : "$" + price(s.sl)}</div>
+<div class="bot-desc">Target 1: ${s.tp1 === null ? "--" : "$" + price(s.tp1)}</div>
+<div class="bot-desc">Target 2: ${s.tp2 === null ? "--" : "$" + price(s.tp2)}</div>
       <div class="bot-desc">RSI: ${s.rsi ? s.rsi.toFixed(1) : "--"}</div>
       <div class="bot-desc">Updated: ${s.updated}</div>
 
