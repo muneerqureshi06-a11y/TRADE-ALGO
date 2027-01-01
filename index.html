@@ -7,1034 +7,672 @@
 <title>TRADE ALGO | Crypto Intelligence</title>
 <style>
 :root{
---bg:#080d0b;
---panel:#111a15;
---panel2:#17231b;
---border:#263b2d;
---green:#00e676;
---text:#eafff2;
---muted:#8ca394;
---red:#ff6262;
---yellow:#ffc107;
+  --bg:#080d0b;--panel:#111a15;--panel2:#17231b;
+  --border:#263b2d;--green:#00e676;--red:#ff5252;
+  --yellow:#ffd740;--text:#e8f5e9;--muted:#91a397;
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--text);
-font-family:Arial,sans-serif;
-}
-button{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Helvetica,sans-serif}
+button{cursor:pointer}
 .app{display:flex;min-height:100vh}
-.sidebar{
-width:225px;background:#0c130f;border-right:1px solid var(--border);
-padding:20px 14px;flex-shrink:0;
-}
-.logo{font-size:25px;font-weight:900;color:var(--green);margin:5px 8px}
-.logo-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin:0 8px 28px}
-.nav-label{font-size:10px;color:var(--muted);margin:20px 10px 8px;letter-spacing:1px}
-.nav-btn{
-display:block;width:100%;text-align:left;padding:12px 13px;
-border:0;border-radius:9px;background:transparent;
-color:#b6c8bc;margin:4px 0;cursor:pointer;font-size:13px;
-}
-.nav-btn.active,.nav-btn:hover{background:#183322;color:var(--green)}
-.main{flex:1;min-width:0;padding:20px;max-width:1500px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.page-title{font-size:23px;font-weight:bold}
-.sub{font-size:12px;color:var(--muted);margin-top:5px}
-.live{font-size:12px;color:var(--yellow)}
-.live.connected{color:var(--green)}
-.section{display:none}
-.section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:20px}
-.card,.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:13px;padding:16px;min-width:0;
-}
-.card-label{font-size:11px;color:var(--muted)}
-.card-value{font-size:22px;font-weight:bold;margin-top:10px}
-.green{color:var(--green)}
-.red{color:var(--red)}
-.yellow{color:var(--yellow)}
-.panel{margin-top:16px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.panel-title{font-size:16px;font-weight:bold}
-.pill{font-size:10px;padding:5px 8px;border-radius:20px;background:#183322;color:var(--green)}
-table{width:100%;border-collapse:collapse;min-width:450px}
-th,td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--border);font-size:12px}
-th{font-size:10px;color:var(--muted);font-weight:normal}
-td{color:#e1eee5}
+.sidebar{width:225px;background:#0c130f;border-right:1px solid var(--border);
+padding:22px 14px;position:fixed;top:0;bottom:0;left:0}
+.logo{font-size:22px;font-weight:900;color:var(--green);margin:5px 8px 4px}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.nav{margin-top:30px}
+.nav button{display:block;width:100%;text-align:left;padding:13px 14px;
+margin:5px 0;border:0;border-radius:9px;background:transparent;
+color:var(--muted);font-size:14px}
+.nav button.active,.nav button:hover{background:#183023;color:var(--green)}
+.sidebar-foot{position:absolute;bottom:20px;left:20px;color:var(--muted);font-size:11px}
+.main{margin-left:225px;width:calc(100% - 225px);padding:22px 25px 50px}
+.topbar{display:flex;justify-content:space-between;align-items:center;
+gap:12px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:6px}
+.status{font-size:12px;color:var(--green);background:#10271a;
+padding:9px 12px;border:1px solid #245536;border-radius:20px}
+.page{display:none}.page.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:var(--panel);border:1px solid var(--border);
+border-radius:13px;padding:17px;margin-bottom:14px;min-width:0}
+.card-title{font-size:12px;color:var(--muted);margin-bottom:12px}
+.big{font-size:25px;font-weight:800}
+.green{color:var(--green)}.red{color:var(--red)}
+.yellow{color:var(--yellow)}.muted{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.section-title{font-size:17px;margin:22px 0 12px}
+.pill{font-size:11px;padding:5px 9px;border-radius:20px;
+background:#1c2b22;color:var(--muted)}
+.pill.buy{color:var(--green);background:#10321e}
+.pill.sell{color:var(--red);background:#351719}
+.pill.wait{color:var(--yellow);background:#332d15}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+th{text-align:left;color:var(--muted);font-weight:500;padding:12px 9px;
+border-bottom:1px solid var(--border)}
+td{padding:12px 9px;border-bottom:1px solid #1b2a20}
 .table-wrap{overflow-x:auto}
-.coin{font-weight:bold}
-.muted{color:var(--muted)}
-.bot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
-.bot-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px}
-.bot-name{font-weight:bold;font-size:15px}
-.bot-desc{font-size:12px;color:var(--muted);margin:9px 0 14px}
-.bot-footer{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tag{font-size:10px;color:var(--green);background:#183322;padding:5px 8px;border-radius:20px}
-.placeholder{
-padding:22px;border:1px dashed #385341;border-radius:10px;
-color:var(--muted);font-size:13px;line-height:1.7;
-}
-.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.bot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.bot-card{background:var(--panel);border:1px solid var(--border);
+border-radius:12px;padding:16px}
+.bot-card h3{font-size:15px;margin:0 0 6px}
+.bot-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.signal-details{display:grid;grid-template-columns:repeat(3,1fr);
+gap:10px;margin-top:15px}
+.signal-details div{background:#0b130e;padding:10px;border-radius:8px}
+.signal-details small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}
+.signal-details b{font-size:12px}
+.action{border:1px solid var(--border);background:#15251a;color:var(--green);
+padding:9px 13px;border-radius:8px;font-size:12px}
+.action:hover{background:#1c3927}
+.notice{padding:13px;border:1px solid #574b20;background:#211e10;
+border-radius:9px;color:#e9d88a;font-size:12px;line-height:1.6}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
 .mobile-nav{display:none}
-.refresh{background:#183322;color:var(--green);border:1px solid #28543a;padding:8px 12px;border-radius:8px}
-@media(max-width:850px){
-.sidebar{width:185px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.loader{color:var(--muted);font-size:12px}
+@media(max-width:900px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .main{padding:18px;margin-left:200px;width:calc(100% - 200px)}
+ .sidebar{width:200px}
 }
-@media(max-width:600px){
-.app{display:block}
-.sidebar{display:none}
-.main{padding:15px 12px 85px}
-.page-title{font-size:20px}
-.grid{gap:9px}
-.card{padding:13px}
-.card-value{font-size:18px}
-.bot-grid{grid-template-columns:1fr}
-.mobile-nav{
-display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
-background:#0c130f;border-top:1px solid var(--border);
-overflow-x:auto;padding:7px 4px;
-}
-.mobile-nav button{
-flex:1;min-width:65px;border:0;background:transparent;
-color:var(--muted);font-size:10px;padding:8px 3px;
-}
-.mobile-nav button.active{color:var(--green)}
+@media(max-width:650px){
+ .sidebar{display:none}
+ .main{margin:0;width:100%;padding:16px 12px 85px}
+ .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;
+ background:#0c130f;border-top:1px solid var(--border);z-index:10;
+ justify-content:space-around;padding:7px 2px}
+ .mobile-nav button{border:0;background:transparent;color:var(--muted);
+ font-size:10px;padding:7px 3px}
+ .mobile-nav button.active{color:var(--green)}
+ .bot-grid{grid-template-columns:1fr}
+ h1{font-size:20px}
+ .big{font-size:22px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-
 <aside class="sidebar">
-<div class="logo">TRADE ALGO</div>
-<div class="logo-sub">CRYPTO INTELLIGENCE</div>
-
-<div class="nav-label">MAIN MENU</div>
-<button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
-<button class="nav-btn" data-page="market">◉ Live Market</button>
-<button class="nav-btn" data-page="bots">◈ Trading Bots</button>
-<button class="nav-btn" data-page="radar">⌕ Market Radar</button>
-
-<div class="nav-label">TRADING</div>
-<button class="nav-btn" data-page="open">↗ Open Trades</button>
-<button class="nav-btn" data-page="history">◷ Winning Trades</button>
-<button class="nav-btn" data-page="zones">⌖ Smart Zones</button>
-
-<div class="nav-label">SYSTEM</div>
-<button class="nav-btn" data-page="about">⚙ About TRADE ALGO</button>
+  <div class="logo">TRADE ALGO<small>CRYPTO INTELLIGENCE</small></div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">▦ Dashboard</button>
+    <button data-page="market">◈ Live Market</button>
+    <button data-page="bots">◉ Trading Bots</button>
+    <button data-page="radar">⌕ Market Radar</button>
+    <button data-page="trades">⇄ Open Trades</button>
+    <button data-page="history">▤ Signal History</button>
+    <button data-page="about">ⓘ About</button>
+  </div>
+  <div class="sidebar-foot">TRADE ALGO v2.0<br>Crypto Only · Binance Futures</div>
 </aside>
 
 <main class="main">
 <header class="topbar">
-<div>
-<div class="page-title" id="pageTitle">Crypto Dashboard</div>
-<div class="sub">Binance USDⓈ-M Perpetual Futures</div>
-</div>
-<div class="live" id="connection">● CONNECTING...</div>
+  <div>
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="sub">Crypto market intelligence · Binance USDⓈ-M</div>
+  </div>
+  <div class="status" id="connectionStatus">● CONNECTING...</div>
 </header>
 
-<!-- DASHBOARD -->
-<section class="section active" id="dashboard">
-<div class="grid">
-<div class="card"><div class="card-label">BTCUSDT PRICE</div><div class="card-value" id="btcPrice">--</div></div>
-<div class="card"><div class="card-label">BTC 24H CHANGE</div><div class="card-value" id="btcChange">--</div></div>
-<div class="card"><div class="card-label">MARKET COINS</div><div class="card-value">10</div></div>
-<div class="card"><div class="card-label">DATA CONNECTION</div><div class="card-value green" id="dataStatus">WAITING</div></div>
-</div>
+<section class="page active" id="dashboard">
+  <div class="grid">
+    <div class="card"><div class="card-title">BTC / USDT PRICE</div>
+      <div class="big" id="btcPrice">--</div><div class="sub" id="btcChange">Loading...</div></div>
+    <div class="card"><div class="card-title">MARKETS TRACKED</div>
+      <div class="big" id="marketCount">10</div><div class="sub">USDT Perpetual pairs</div></div>
+    <div class="card"><div class="card-title">ACTIVE SIGNALS</div>
+      <div class="big green" id="activeSignals">0</div><div class="sub">Current bot signals</div></div>
+    <div class="card"><div class="card-title">DATABASE</div>
+      <div class="big" style="font-size:17px" id="dbStatus">CHECKING</div>
+      <div class="sub">Supabase connection</div></div>
+  </div>
 
-<div class="panel">
-<div class="panel-head">
-<div class="panel-title">Live Market Prices</div>
-<span class="pill">BINANCE FUTURES</span>
-</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>COIN</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H VOLUME</th></tr></thead>
-<tbody id="dashboardMarket"><tr><td colspan="4">Loading...</td></tr></tbody>
-</table>
-</div>
-</div>
+  <h2 class="section-title">Live Trading Engine</h2>
+  <div class="grid">
+    <div class="card"><div class="card-title">BTC MOMENTUM ENGINE</div>
+      <div class="row"><b>5M + 15M</b><span class="pill wait" id="btcEngineStatus">SCANNING</span></div>
+      <p class="sub" id="btcScanTime">Waiting for first scan...</p></div>
+    <div class="card"><div class="card-title">CRYPTO TREND ENGINE</div>
+      <div class="row"><b>1H + 4H</b><span class="pill wait" id="trendEngineStatus">SCANNING</span></div>
+      <p class="sub" id="trendScanTime">Waiting for first scan...</p></div>
+    <div class="card"><div class="card-title">PRICE FEED</div>
+      <div class="row"><b class="green" id="feedStatus">CONNECTING</b><span class="pill">REST API</span></div>
+      <p class="sub">Binance Futures ticker polling</p></div>
+    <div class="card"><div class="card-title">NEXT SCAN</div>
+      <div class="big" id="nextScan">--</div><div class="sub">BTC engine · approx. 30 sec</div></div>
+  </div>
 
-<div class="panel">
-<div class="panel-head">
-<div class="panel-title">Trading Bots</div>
-<button class="refresh" data-go="bots">View All</button>
-</div>
-<div class="bot-grid" id="dashboardBots"></div>
-</div>
+  <h2 class="section-title">Main Trading Signals</h2>
+  <div class="bot-grid">
+    <div class="bot-card" id="btcSignalCard">
+      <div class="row"><h3>BTC Momentum</h3><span class="pill wait" id="btcSignalBadge">WAIT</span></div>
+      <p>BTCUSDT · 5M / 15M · EMA + RSI + Volume</p>
+      <div class="signal-details">
+        <div><small>ENTRY</small><b id="btcEntry">--</b></div>
+        <div><small>STOP LOSS</small><b id="btcSL">--</b></div>
+        <div><small>RSI</small><b id="btcRSI">--</b></div>
+        <div><small>TARGET 1</small><b id="btcTP1">--</b></div>
+        <div><small>TARGET 2</small><b id="btcTP2">--</b></div>
+        <div><small>UPDATED</small><b id="btcUpdated">--</b></div>
+      </div>
+    </div>
+    <div class="bot-card" id="trendSignalCard">
+      <div class="row"><h3>Crypto Trend</h3><span class="pill wait" id="trendSignalBadge">WAIT</span></div>
+      <p>BTC / ETH · 1H / 4H · EMA + RSI</p>
+      <div class="signal-details">
+        <div><small>SYMBOL</small><b id="trendSymbol">--</b></div>
+        <div><small>ENTRY</small><b id="trendEntry">--</b></div>
+        <div><small>STOP LOSS</small><b id="trendSL">--</b></div>
+        <div><small>TARGET 1</small><b id="trendTP1">--</b></div>
+        <div><small>TARGET 2</small><b id="trendTP2">--</b></div>
+        <div><small>RSI</small><b id="trendRSI">--</b></div>
+      </div>
+    </div>
+  </div>
 
-<div class="panel">
-<div class="panel-title">Market Radar</div>
-<p class="notice">Live 24-hour market movement. Advanced breakout signals will be added in the next stage.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>COIN</th><th>PRICE</th><th>24H CHANGE</th></tr></thead>
-<tbody id="dashboardRadar"><tr><td colspan="3">Waiting for data...</td></tr></tbody>
-</table>
-</div>
-</div>
+  <h2 class="section-title">Market Radar · Top 10</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>VOLUME</th></tr></thead>
+    <tbody id="dashboardMarkets"><tr><td colspan="4" class="loader">Loading market data...</td></tr></tbody>
+  </table></div>
+  <div class="notice">Signals are technical indicators for research and manual review. They are not guaranteed trade recommendations. No orders are placed by this website.</div>
 </section>
 
-<!-- LIVE MARKET -->
-<section class="section" id="market">
-<div class="grid">
-<div class="card"><div class="card-label">EXCHANGE</div><div class="card-value">BINANCE</div></div>
-<div class="card"><div class="card-label">MARKET TYPE</div><div class="card-value">FUTURES</div></div>
-<div class="card"><div class="card-label">ASSET PAIRS</div><div class="card-value">10</div></div>
-<div class="card"><div class="card-label">UPDATE TYPE</div><div class="card-value green">WEBSOCKET</div></div>
-</div>
-<div class="panel">
-<div class="panel-head"><div class="panel-title">All Live Prices</div><span class="pill">LIVE DATA</span></div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H QUOTE VOLUME</th></tr></thead>
-<tbody id="fullMarket"><tr><td colspan="4">Connecting...</td></tr></tbody>
-</table>
-</div>
-<p class="notice">Prices are Binance Futures last traded prices, not mark prices or index prices.</p>
-</div>
+<section class="page" id="market">
+  <h2 class="section-title">Live Crypto Prices</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>SYMBOL</th><th>LAST PRICE</th><th>24H CHANGE</th><th>HIGH</th><th>LOW</th><th>QUOTE VOLUME</th></tr></thead>
+    <tbody id="marketTable"><tr><td colspan="6">Loading...</td></tr></tbody>
+  </table></div>
+  <p class="footer-note">Prices are fetched from Binance USDⓈ-M Futures 24-hour ticker. They may differ from TradingView depending on selected exchange, contract and price type.</p>
 </section>
 
-<!-- BOTS -->
-<section class="section" id="bots">
-<div class="panel">
-<div class="panel-head"><div class="panel-title">Crypto Trading Bots</div><span class="pill">BOT DIRECTORY</span></div>
-<p class="notice">Bot cards are currently in setup mode. Their strategy, entry rules and risk controls will be connected and tested before signals are enabled.</p>
-<div class="bot-grid" id="allBots"></div>
-</div>
+<section class="page" id="bots">
+  <h2 class="section-title">Trading Bots</h2>
+  <div class="bot-grid" id="botsList"></div>
+  <p class="footer-note">Only BTC Momentum and Crypto Trend have implemented signal calculations in this version. Other bots are setup placeholders.</p>
 </section>
 
-<!-- RADAR -->
-<section class="section" id="radar">
-<div class="panel">
-<div class="panel-head"><div class="panel-title">Crypto Market Radar</div><span class="pill">LIVE MARKET SCAN</span></div>
-<p class="notice">Coins are sorted by 24-hour percentage movement. This is a market activity view, not a confirmed BUY/SELL recommendation.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>24H VOLUME</th><th>MARKET VIEW</th></tr></thead>
-<tbody id="radarTable"><tr><td colspan="5">Scanning...</td></tr></tbody>
-</table>
-</div>
-</div>
+<section class="page" id="radar">
+  <h2 class="section-title">Market Radar</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>PAIR</th><th>PRICE</th><th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th><th>RADAR STATUS</th></tr></thead>
+    <tbody id="radarTable"><tr><td colspan="6">Loading...</td></tr></tbody>
+  </table></div>
+  <p class="footer-note">Radar currently displays live market data. Breakout and multi-coin signal scanning will be added in a later version.</p>
 </section>
 
-<!-- OPEN TRADES -->
-<section class="section" id="open">
-<div class="grid">
-<div class="card"><div class="card-label">OPEN TRADES</div><div class="card-value">0</div></div>
-<div class="card"><div class="card-label">ACTIVE SIGNALS</div><div class="card-value">0</div></div>
-</div>
-<div class="panel">
-<div class="panel-title">Open Trades</div>
-<div class="placeholder">No active trades yet.<br>When the signal engine is connected, verified signals and their entry, stop loss, targets and status will appear here.</div>
-</div>
+<section class="page" id="trades">
+  <h2 class="section-title">Open Trades</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>SYMBOL</th><th>SIDE</th><th>ENTRY</th><th>QUANTITY</th><th>STATUS</th><th>OPENED</th></tr></thead>
+    <tbody id="tradesTable"><tr><td colspan="6">Loading...</td></tr></tbody>
+  </table></div>
+  <p class="footer-note">These are database trade records only. Signals do not automatically create trades.</p>
 </section>
 
-<!-- HISTORY -->
-<section class="section" id="history">
-<div class="panel">
-<div class="panel-title">Winning Trades & Trade History</div>
-<div class="placeholder">No completed trades yet.<br>Trade history, realized P&L, win rate and performance statistics will be displayed here after the signal engine is connected.</div>
-</div>
+<section class="page" id="history">
+  <h2 class="section-title">Signal History</h2>
+  <div class="card table-wrap"><table>
+    <thead><tr><th>TIME</th><th>BOT</th><th>SYMBOL</th><th>SIGNAL</th><th>ENTRY</th><th>STOP LOSS</th><th>STATUS</th></tr></thead>
+    <tbody id="historyTable"><tr><td colspan="7">Loading...</td></tr></tbody>
+  </table></div>
 </section>
 
-<!-- ZONES -->
-<section class="section" id="zones">
-<div class="panel">
-<div class="panel-title">Smart Zones</div>
-<div class="bot-grid">
-<div class="bot-card"><div class="bot-name">Support & Resistance</div><p class="bot-desc">Key price levels and reaction zones.</p><span class="tag">COMING NEXT</span></div>
-<div class="bot-card"><div class="bot-name">Supply & Demand</div><p class="bot-desc">Potential buying and selling areas.</p><span class="tag">COMING NEXT</span></div>
-<div class="bot-card"><div class="bot-name">Liquidity Zones</div><p class="bot-desc">Potential liquidity pools and sweeps.</p><span class="tag">COMING NEXT</span></div>
-<div class="bot-card"><div class="bot-name">Long / Short Ratio</div><p class="bot-desc">Futures positioning and sentiment.</p><span class="tag">COMING NEXT</span></div>
-</div>
-</div>
+<section class="page" id="about">
+  <h2 class="section-title">About TRADE ALGO</h2>
+  <div class="card">
+    <h3 class="green">Crypto Intelligence Platform</h3>
+    <p class="sub">TRADE ALGO is a crypto market monitoring and technical signal dashboard.</p>
+    <p>• Binance USDⓈ-M market data</p>
+    <p>• BTC Momentum signal engine</p>
+    <p>• Crypto Trend signal engine</p>
+    <p>• Top 10 USDT market radar</p>
+    <p>• Supabase signal storage</p>
+    <p>• Optional browser sound alerts</p>
+    <div class="notice">Auto Trading is not enabled. This version does not connect trading API keys or place orders. Never share Binance secret keys in website code.</div>
+  </div>
+  <div class="card">
+    <div class="row"><b>Sound Alerts</b><button class="action" id="soundButton" onclick="toggleSound()">ENABLE SOUND</button></div>
+    <p class="sub">Plays a sound when an engine changes from WAIT to BUY or SELL, or changes direction.</p>
+  </div>
 </section>
-
-<!-- ABOUT -->
-<section class="section" id="about">
-<div class="panel">
-<div class="panel-title">About TRADE ALGO</div>
-<p class="notice">TRADE ALGO is a cryptocurrency market monitoring and trading analysis platform.</p>
-<p>Market Data: Binance USDⓈ-M Futures public streams.</p>
-<p>Trading Mode: Signal-only development.</p>
-<p>Automatic Order Execution: Disabled.</p>
-<p class="notice">Market data may be delayed by network conditions. Trading signals are not guaranteed to be profitable. Always verify prices and risk before trading.</p>
-</div>
-</section>
-
 </main>
 </div>
 
 <nav class="mobile-nav">
-<button class="active" data-page="dashboard">▦<br>Home</button>
-<button data-page="market">◉<br>Market</button>
-<button data-page="bots">◈<br>Bots</button>
-<button data-page="radar">⌕<br>Radar</button>
-<button data-page="open">↗<br>Trades</button>
-<button data-page="zones">⌖<br>Zones</button>
+  <button class="active" data-page="dashboard">▦<br>Home</button>
+  <button data-page="market">◈<br>Market</button>
+  <button data-page="bots">◉<br>Bots</button>
+  <button data-page="radar">⌕<br>Radar</button>
+  <button data-page="history">▤<br>History</button>
 </nav>
 
 <script>
-const symbols=["BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT","DOGEUSDT","ADAUSDT","LINKUSDT","AVAXUSDT","TRXUSDT"];
-const marketData={};
-symbols.forEach(s=>marketData[s]={price:null,change:null,volume:null});
+/* TRADE ALGO CONFIGURATION */
+const BINANCE = "https://fapi.binance.com";
+const SUPABASE_URL = "https://ekikijvklwfqqykkplwd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_FdbNUjYc38JtcifSONoq4g_EKXg987v";
 
-const botList=[
-["BTC Momentum","BTCUSDT","5M / 15M","Momentum strategy"],
-["Crypto Trend","BTC / ETH","1H / 4H","Trend following"],
-["Dip Scalper","Top Coins","5M","Pullback strategy"],
-["Swing Trader","Top Coins","4H / 1D","Swing strategy"],
-["Breakout Hunter","Top Coins","15M / 1H","Breakout strategy"],
-["Smart Reversal","Top Coins","15M / 1H","Reversal strategy"]
+const SYMBOLS = [
+ "BTCUSDT","ETHUSDT","BNBUSDT","SOLUSDT","XRPUSDT",
+ "DOGEUSDT","ADAUSDT","LINKUSDT","AVAXUSDT","TRXUSDT"
 ];
-  
-// ===================================
-// TRADE ALGO - BTC MOMENTUM ENGINE
-// ===================================
 
-window.tradeAlgoSignal = {
-  signal: "WAIT",
-  entry: 0,
-  sl: 0,
-  tp1: 0,
-  tp2: 0,
-  timeframe: "5M",
-  updated: "--"
-};
+let marketData = {};
+let soundEnabled = false;
+let previousBTCSignal = "WAIT";
+let previousTrendSignal = "WAIT";
+let btcSignal = {signal:"WAIT"};
+let trendSignal = {signal:"WAIT"};
+let lastBTCScan = null;
+let lastTrendScan = null;
+let dbConnected = false;
+let btcScanBusy = false;
+let trendScanBusy = false;
 
-window.tradeAlgoSoundEnabled = false;
-window.tradeAlgoLastAlert = "";
+const $ = id => document.getElementById(id);
+const money = n => Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const shortMoney = n => Number(n).toLocaleString("en-US",{maximumFractionDigits:4});
+const timeNow = () => new Date().toLocaleTimeString();
 
-function enableTradeAlgoSound() {
-  window.tradeAlgoSoundEnabled = true;
-
-  const btn = document.getElementById("enableTradeSound");
-  if (btn) btn.textContent = "🔔 SOUND ENABLED";
-
-  playTradeAlgoSound();
+function setConnection(ok){
+  $("connectionStatus").textContent = ok ? "● LIVE DATA" : "● FEED ERROR";
+  $("connectionStatus").style.color = ok ? "var(--green)" : "var(--red)";
+  $("feedStatus").textContent = ok ? "CONNECTED" : "DISCONNECTED";
+  $("feedStatus").style.color = ok ? "var(--green)" : "var(--red)";
 }
 
-function playTradeAlgoSound() {
-  if (!window.tradeAlgoSoundEnabled) return;
-
-  try {
-    const AudioContext =
-      window.AudioContext || window.webkitAudioContext;
-
-    const ctx = new AudioContext();
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(ctx.destination);
-
-    oscillator.frequency.value = 850;
-    gain.gain.value = 0.12;
-
-    oscillator.start();
-    oscillator.stop(ctx.currentTime + 0.25);
-  } catch (e) {
-    console.log("Sound unavailable:", e);
-  }
+async function binanceFetch(path){
+  const response = await fetch(BINANCE + path);
+  if(!response.ok) throw new Error("Binance API error: " + response.status);
+  return response.json();
 }
 
-function calculateEMA(values, period) {
-  const k = 2 / (period + 1);
-  let ema = values[0];
-  const result = [ema];
-
-  for (let i = 1; i < values.length; i++) {
-    ema = values[i] * k + ema * (1 - k);
-    result.push(ema);
-  }
-
-  return result;
+/* NAVIGATION */
+function openPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  $(page).classList.add("active");
+  const titles={dashboard:"Dashboard",market:"Live Market",bots:"Trading Bots",
+    radar:"Market Radar",trades:"Open Trades",history:"Signal History",about:"About TRADE ALGO"};
+  $("pageTitle").textContent=titles[page] || "Dashboard";
+  if(page==="history") loadHistory();
+  if(page==="trades") loadTrades();
 }
-
-function calculateRSI(values, period = 14) {
-  let gains = 0;
-  let losses = 0;
-
-  for (let i = values.length - period - 1;
-       i < values.length - 1; i++) {
-    const change = values[i + 1] - values[i];
-
-    if (change > 0) gains += change;
-    else losses -= change;
-  }
-
-  const avgGain = gains / period;
-  const avgLoss = losses / period;
-
-  if (avgLoss === 0) return 100;
-
-  const rs = avgGain / avgLoss;
-  return 100 - (100 / (1 + rs));
-}
-
-function calculateATR(candles, period = 14) {
-  let total = 0;
-
-  for (let i = candles.length - period - 1;
-       i < candles.length - 1; i++) {
-    const high = Number(candles[i][2]);
-    const low = Number(candles[i][3]);
-    const previousClose = Number(candles[i - 1][4]);
-
-    total += Math.max(
-      high - low,
-      Math.abs(high - previousClose),
-      Math.abs(low - previousClose)
-    );
-  }
-
-  return total / period;
-}
-
-async function runBTCMomentum() {
-  try {
-    const [fiveResponse, fifteenResponse] = await Promise.all([
-      fetch("https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=100", {cache:"no-store"}),
-      fetch("https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=15m&limit=100", {cache:"no-store"})
-    ]);
-
-    if (!fiveResponse.ok || !fifteenResponse.ok) {
-      throw new Error("Binance candle API error");
-    }
-
-    const fiveData = await fiveResponse.json();
-    const fifteenData = await fifteenResponse.json();
-
-    // Ignore the currently forming candle
-    const five = fiveData.slice(0, -1);
-    const fifteen = fifteenData.slice(0, -1);
-
-    const closes5 = five.map(c => Number(c[4]));
-    const closes15 = fifteen.map(c => Number(c[4]));
-
-    const ema9 = calculateEMA(closes5, 9);
-    const ema21 = calculateEMA(closes5, 21);
-
-    const ema9_15 = calculateEMA(closes15, 9);
-    const ema21_15 = calculateEMA(closes15, 21);
-
-    const rsi = calculateRSI(closes5, 14);
-    const atr = calculateATR(five, 14);
-
-    const last = five[five.length - 1];
-    const previous = five[five.length - 2];
-
-    const close = Number(last[4]);
-    const volume = Number(last[5]);
-
-    const averageVolume = five
-      .slice(-21, -1)
-      .reduce((sum, c) => sum + Number(c[5]), 0) / 20;
-
-    const upTrend =
-      ema9[ema9.length - 1] > ema21[ema21.length - 1] &&
-      ema9_15[ema9_15.length - 1] > ema21_15[ema21_15.length - 1];
-
-    const downTrend =
-      ema9[ema9.length - 1] < ema21[ema21.length - 1] &&
-      ema9_15[ema9_15.length - 1] < ema21_15[ema21_15.length - 1];
-
-    const buy =
-      upTrend &&
-      close > ema9[ema9.length - 1] &&
-      rsi >= 52 && rsi <= 70 &&
-      volume > averageVolume;
-
-    const sell =
-      downTrend &&
-      close < ema9[ema9.length - 1] &&
-      rsi >= 30 && rsi <= 48 &&
-      volume > averageVolume;
-
-    let signal = "WAIT";
-
-    if (buy) signal = "BUY";
-    if (sell) signal = "SELL";
-
-  
-    
-const entry = signal === "WAIT" ? null : close;
-
-const sl = signal === "BUY"
-  ? entry - atr * 1.5
-  : signal === "SELL"
-    ? entry + atr * 1.5
-    : null;
-
-const risk = sl === null ? null : Math.abs(entry - sl);
-
-const tp1 = signal === "BUY"
-  ? entry + risk * 1.5
-  : signal === "SELL"
-    ? entry - risk * 1.5
-    : null;
-
-const tp2 = signal === "BUY"
-  ? entry + risk * 2
-  : signal === "SELL"
-    ? entry - risk * 2
-    : null;
-
-// Alert only when signal changes
-const previousSignal = window.tradeAlgoLastSignal || "WAIT";
-
-if (
-  (signal === "BUY" || signal === "SELL") &&
-  signal !== previousSignal
-) {
-  playTradeAlgoSound();
-
-  saveSignalToSupabase({
-    symbol: "BTCUSDT",
-    bot_name: "BTC Momentum",
-    timeframe: "5M + 15M",
-    signal: signal,
-    entry: entry,
-    stop_loss: sl,
-    target_1: tp1,
-    target_2: tp2,
-    rsi: rsi,
-    status: "ACTIVE"
-  });
-}
-
-window.tradeAlgoLastSignal = signal;
-
-    renderBots();
-
-  } catch (error) {
-    console.error("BTC Momentum Error:", error);
-  }
-}
-
-function startBTCMomentum() {
-  if (window.btcMomentumTimer) {
-    clearInterval(window.btcMomentumTimer);
-  }
-
-  runBTCMomentum();
-
-  window.btcMomentumTimer = setInterval(
-    runBTCMomentum,
-    30000
-  );
-}
-
-async function runCryptoTrend() {
-  try {
-    const symbols = ["BTCUSDT", "ETHUSDT"];
-
-    async function analyzeCoin(symbol) {
-      const [oneResponse, fourResponse] = await Promise.all([
-        fetch(
-          `https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=1h&limit=100`,
-          { cache: "no-store" }
-        ),
-        fetch(
-          `https://fapi.binance.com/fapi/v1/klines?symbol=${symbol}&interval=4h&limit=100`,
-          { cache: "no-store" }
-        )
-      ]);
-
-      if (!oneResponse.ok || !fourResponse.ok) {
-        throw new Error(symbol + " Binance API error");
-      }
-
-      const oneData = await oneResponse.json();
-      const fourData = await fourResponse.json();
-
-      const oneHour = oneData.slice(0, -1);
-      const fourHour = fourData.slice(0, -1);
-
-      const close1h = oneHour.map(c => Number(c[4]));
-      const close4h = fourHour.map(c => Number(c[4]));
-
-      const ema20_1h = calculateEMA(close1h, 20);
-      const ema50_1h = calculateEMA(close1h, 50);
-
-      const ema20_4h = calculateEMA(close4h, 20);
-      const ema50_4h = calculateEMA(close4h, 50);
-
-      const rsi = calculateRSI(close1h, 14);
-      const atr = calculateATR(oneHour, 14);
-
-      const price = close1h[close1h.length - 1];
-
-      const bullish =
-        ema20_1h.at(-1) > ema50_1h.at(-1) &&
-        ema20_4h.at(-1) > ema50_4h.at(-1);
-
-      const bearish =
-        ema20_1h.at(-1) < ema50_1h.at(-1) &&
-        ema20_4h.at(-1) < ema50_4h.at(-1);
-
-      let signal = "WAIT";
-
-      if (bullish && rsi >= 50 && rsi <= 68) {
-        signal = "BUY";
-      }
-
-      if (bearish && rsi >= 32 && rsi <= 50) {
-        signal = "SELL";
-      }
-
-      const entry = signal === "WAIT" ? null : price;
-
-      const sl = signal === "BUY"
-        ? entry - atr * 1.5
-        : signal === "SELL"
-          ? entry + atr * 1.5
-          : null;
-
-      const risk = sl === null ? null : Math.abs(entry - sl);
-
-      const tp1 = signal === "BUY"
-        ? entry + risk * 1.5
-        : signal === "SELL"
-          ? entry - risk * 1.5
-          : null;
-
-      const tp2 = signal === "BUY"
-        ? entry + risk * 2
-        : signal === "SELL"
-          ? entry - risk * 2
-          : null;
-
-      return {
-        symbol,
-        signal,
-        entry,
-        sl,
-        tp1,
-        tp2,
-        rsi,
-        timeframe: "1H + 4H"
-      };
-    }
-
-    const results = await Promise.all(
-      symbols.map(symbol => analyzeCoin(symbol))
-    );
-
-    const active = results.filter(
-      item => item.signal !== "WAIT"
-    );
-
-    let selected = {
-      signal: "WAIT",
-      symbol: "BTC / ETH",
-      entry: null,
-      sl: null,
-      tp1: null,
-      tp2: null,
-      rsi: null,
-      timeframe: "1H + 4H"
-    };
-
-    if (active.length === 1) {
-      selected = active[0];
-    } else if (
-      active.length === 2 &&
-      active[0].signal === active[1].signal
-    ) {
-      selected = active[0];
-    }
-
-    const previous = window.cryptoTrendLastSignal || "WAIT";
-
-    if (
-  selected.signal !== "WAIT" &&
-  selected.signal !== previous
-) {
-  playTradeAlgoSound();
-
-  saveSignalToSupabase({
-    symbol: selected.symbol,
-    bot_name: "Crypto Trend",
-    timeframe: "1H + 4H",
-    signal: selected.signal,
-    entry: selected.entry,
-    stop_loss: selected.sl,
-    target_1: selected.tp1,
-    target_2: selected.tp2,
-    rsi: selected.rsi,
-    status: "ACTIVE"
-  });
-    }
-
-    window.cryptoTrendLastSignal = selected.signal;
-
-    window.cryptoTrendSignal = {
-      ...selected,
-      updated: new Date().toLocaleTimeString()
-    };
-
-    renderBots();
-
-  } catch (error) {
-    console.error("Crypto Trend Error:", error);
-  }
-}
-
-function startCryptoTrend() {
-  if (window.cryptoTrendTimer) {
-    clearInterval(window.cryptoTrendTimer);
-  }
-
-  runCryptoTrend();
-
-  window.cryptoTrendTimer = setInterval(
-    runCryptoTrend,
-    60000
-  );
-}
-
-
-
-function renderBots() {
-  const s = window.tradeAlgoSignal;
-
-  const signalColor =
-    s.signal === "BUY" ? "#16c784" :
-    s.signal === "SELL" ? "#ea3943" : "#999";
-
-  const price = n =>
-    Number(n).toLocaleString("en-US", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
-
-  const btcCard = `
-    <div class="bot-card">
-      <div class="bot-name">BTC Momentum</div>
-      <p class="bot-desc">
-        BTCUSDT · 5M / 15M · EMA + RSI + Volume
-      </p>
-
-      <div style="font-size:23px;font-weight:bold;color:${signalColor};margin:12px 0">
-        ${s.signal}
-      </div>
-
-      <div class="bot-desc">Entry: ${s.entry === null ? "--" : "$" + price(s.entry)}</div>
-<div class="bot-desc">Stop Loss: ${s.sl === null ? "--" : "$" + price(s.sl)}</div>
-<div class="bot-desc">Target 1: ${s.tp1 === null ? "--" : "$" + price(s.tp1)}</div>
-<div class="bot-desc">Target 2: ${s.tp2 === null ? "--" : "$" + price(s.tp2)}</div>
-      <div class="bot-desc">RSI: ${s.rsi ? s.rsi.toFixed(1) : "--"}</div>
-      <div class="bot-desc">Updated: ${s.updated}</div>
-
-      <button id="enableTradeSound"
-        onclick="enableTradeAlgoSound()">
-        🔔 ENABLE SOUND
-      </button>
-    </div>
-  `;
-
- 
-const trend = window.cryptoTrendSignal || {
-  signal: "WAIT",
-  symbol: "BTC / ETH",
-  entry: null,
-  sl: null,
-  tp1: null,
-  tp2: null,
-  rsi: null,
-  updated: "--"
-};
-
-const trendColor =
-  trend.signal === "BUY" ? "#16c784" :
-  trend.signal === "SELL" ? "#ea3943" : "#999";
-
-const trendCard = `
-  <div class="bot-card">
-    <div class="bot-name">Crypto Trend</div>
-    <p class="bot-desc">
-      ${trend.symbol} · 1H / 4H · EMA Trend
-    </p>
-
-    <div style="font-size:23px;font-weight:bold;color:${trendColor};margin:12px 0">
-      ${trend.signal}
-    </div>
-
-    <div class="bot-desc">Entry: ${trend.entry === null ? "--" : "$" + price(trend.entry)}</div>
-    <div class="bot-desc">Stop Loss: ${trend.sl === null ? "--" : "$" + price(trend.sl)}</div>
-    <div class="bot-desc">Target 1: ${trend.tp1 === null ? "--" : "$" + price(trend.tp1)}</div>
-    <div class="bot-desc">Target 2: ${trend.tp2 === null ? "--" : "$" + price(trend.tp2)}</div>
-    <div class="bot-desc">RSI: ${trend.rsi === null ? "--" : trend.rsi.toFixed(1)}</div>
-    <div class="bot-desc">Updated: ${trend.updated || "--"}</div>
-  </div>
-`;
-
-const otherBots = botList.slice(2).map(b => `
-  <div class="bot-card">
-    <div class="bot-name">${b[0]}</div>
-    <p class="bot-desc">${b[3]} · ${b[1]} · ${b[2]}</p>
-    <div class="bot-footer">
-      <span class="tag">SETUP MODE</span>
-      <span class="muted">Not trading</span>
-    </div>
-  </div>
-`).join("");
- 
-
-  document.getElementById("dashboardBots").innerHTML =
-    btcCard + trendCard + otherBots;
-  document.getElementById("allBots").innerHTML =
-    btcCard + trendCard + otherBots;
-}
-  
-
-function priceFormat(value){
-return Number(value).toLocaleString("en-US",{
-minimumFractionDigits:2,maximumFractionDigits:8
+document.querySelectorAll("[data-page]").forEach(b=>{
+  b.addEventListener("click",()=>openPage(b.dataset.page));
 });
+
+/* MARKET DATA */
+async function loadMarket(){
+  try{
+    const data=await binanceFetch("/fapi/v1/ticker/24hr");
+    const selected=data.filter(x=>SYMBOLS.includes(x.symbol));
+    selected.forEach(x=>marketData[x.symbol]=x);
+    setConnection(true);
+    renderMarket();
+    renderRadar();
+    renderDashboardMarkets();
+    const btc=marketData.BTCUSDT;
+    if(btc){
+      $("btcPrice").textContent="$"+money(btc.lastPrice);
+      const change=Number(btc.priceChangePercent);
+      $("btcChange").textContent=(change>=0?"+":"")+change.toFixed(2)+"% · 24H";
+      $("btcChange").className="sub "+(change>=0?"green":"red");
+    }
+  }catch(e){
+    setConnection(false);
+    console.error("Market feed:",e);
+  }
 }
 
-function changeHtml(value){
-const n=Number(value);
-return `<span class="${n>=0?"green":"red"}">${n>=0?"+":""}${n.toFixed(2)}%</span>`;
+function changeHTML(value){
+  const n=Number(value);
+  return `<span class="${n>=0?"green":"red"}">${n>=0?"+":""}${n.toFixed(2)}%</span>`;
 }
-
-function rowsHtml(list){
-return list.map(s=>{
-const d=marketData[s];
-if(d.price===null)return "";
-return `<tr>
-<td class="coin">${s.replace("USDT","")} <span class="muted">/USDT</span></td>
-<td>$${priceFormat(d.price)}</td>
-<td>${changeHtml(d.change||0)}</td>
-<td>${Number(d.volume||0).toLocaleString("en-US",{maximumFractionDigits:0})}</td>
-</tr>`;
-}).join("");
-}
-
 function renderMarket(){
-const available=symbols.filter(s=>marketData[s].price!==null);
-const html=rowsHtml(available)||'<tr><td colspan="4">Waiting for market data...</td></tr>';
-document.getElementById("dashboardMarket").innerHTML=html;
-document.getElementById("fullMarket").innerHTML=html;
-
-const sorted=[...available].sort((a,b)=>
-Number(marketData[b].change)-Number(marketData[a].change)
-);
-
-document.getElementById("dashboardRadar").innerHTML=
-rowsHtml(sorted.slice(0,5))||'<tr><td colspan="3">Scanning...</td></tr>';
-
-document.getElementById("radarTable").innerHTML=
-sorted.map(s=>{
-const d=marketData[s];
-const c=Number(d.change);
-const view=c>2?"STRONGER 24H":c< -2?"WEAKER 24H":"MIXED";
-return `<tr>
-<td class="coin">${s}</td>
-<td>$${priceFormat(d.price)}</td>
-<td>${changeHtml(c)}</td>
-<td>${Number(d.volume||0).toLocaleString("en-US",{maximumFractionDigits:0})}</td>
-<td>${view}</td>
-</tr>`;
-}).join("")||'<tr><td colspan="5">Scanning...</td></tr>';
-
-const btc=marketData.BTCUSDT;
-if(btc.price!==null){
-document.getElementById("btcPrice").textContent="$"+priceFormat(btc.price);
-document.getElementById("btcChange").innerHTML=changeHtml(btc.change||0);
-document.getElementById("dataStatus").textContent="LIVE";
+  const rows=SYMBOLS.filter(s=>marketData[s]).map(s=>{
+    const x=marketData[s];
+    return `<tr><td><b>${s}</b></td><td>$${shortMoney(x.lastPrice)}</td>
+    <td>${changeHTML(x.priceChangePercent)}</td><td>$${shortMoney(x.highPrice)}</td>
+    <td>$${shortMoney(x.lowPrice)}</td><td>${Number(x.quoteVolume).toLocaleString("en-US",{maximumFractionDigits:0})}</td></tr>`;
+  }).join("");
+  $("marketTable").innerHTML=rows||'<tr><td colspan="6">Waiting for market data...</td></tr>';
 }
+function renderDashboardMarkets(){
+  const rows=SYMBOLS.filter(s=>marketData[s]).map(s=>{
+    const x=marketData[s];
+    return `<tr><td><b>${s}</b></td><td>$${shortMoney(x.lastPrice)}</td>
+    <td>${changeHTML(x.priceChangePercent)}</td><td>${Number(x.quoteVolume).toLocaleString("en-US",{maximumFractionDigits:0})}</td></tr>`;
+  }).join("");
+  $("dashboardMarkets").innerHTML=rows||'<tr><td colspan="4">Waiting for data...</td></tr>';
+}
+function renderRadar(){
+  const rows=SYMBOLS.filter(s=>marketData[s]).map(s=>{
+    const x=marketData[s];
+    return `<tr><td><b>${s}</b></td><td>$${shortMoney(x.lastPrice)}</td>
+    <td>${changeHTML(x.priceChangePercent)}</td><td>$${shortMoney(x.highPrice)}</td>
+    <td>$${shortMoney(x.lowPrice)}</td><td><span class="pill">PRICE TRACKING</span></td></tr>`;
+  }).join("");
+  $("radarTable").innerHTML=rows||'<tr><td colspan="6">Waiting for data...</td></tr>';
 }
 
-let socket=null;
-let reconnectTimer=null;
-
-
-
-
-
-
-function connectLive() {
-  if (window.marketPollingTimer) {
-    clearTimeout(window.marketPollingTimer);
+/* INDICATORS */
+function calculateEMA(values,period){
+  if(values.length<period) return null;
+  const k=2/(period+1);
+  let ema=values.slice(0,period).reduce((a,b)=>a+b,0)/period;
+  for(let i=period;i<values.length;i++) ema=values[i]*k+ema*(1-k);
+  return ema;
+}
+function calculateRSI(values,period=14){
+  if(values.length<=period) return 50;
+  let gains=0,losses=0;
+  for(let i=values.length-period;i<values.length;i++){
+    const diff=values[i]-values[i-1];
+    if(diff>0) gains+=diff; else losses-=diff;
   }
-
-  let stopped = false;
-
-  async function updateMarketPrices() {
-    if (stopped) return;
-
-    const connection = document.getElementById("connection");
-    const status = document.getElementById("dataStatus");
-
-    try {
-      const response = await fetch(
-        "https://fapi.binance.com/fapi/v1/ticker/24hr",
-        { cache: "no-store" }
-      );
-
-      if (!response.ok) {
-        throw new Error("Binance API Error: " + response.status);
-      }
-
-      const data = await response.json();
-
-      data.forEach(d => {
-        if (!marketData[d.symbol]) return;
-
-        marketData[d.symbol].price = d.lastPrice;
-        marketData[d.symbol].change = d.priceChangePercent;
-        marketData[d.symbol].volume = d.quoteVolume;
-      });
-
-      renderMarket();
-
-      connection.textContent = "● LIVE CONNECTED";
-      connection.classList.add("connected");
-      status.textContent = "LIVE • " + new Date().toLocaleTimeString();
-
-    } catch (error) {
-      console.error("Market Update Error:", error);
-      connection.textContent = "● RECONNECTING";
-      status.textContent = "Retrying Binance data...";
-    }
-
-    // Schedule next request after current request finishes
-    if (!stopped) {
-      window.marketPollingTimer = setTimeout(updateMarketPrices, 1000);
-    }
+  if(losses===0) return 100;
+  const rs=(gains/period)/(losses/period);
+  return 100-(100/(1+rs));
+}
+function calculateATR(candles,period=14){
+  if(candles.length<period+1) return 0;
+  let total=0;
+  for(let i=candles.length-period;i<candles.length;i++){
+    const high=Number(candles[i][2]);
+    const low=Number(candles[i][3]);
+    const prev=Number(candles[i-1][4]);
+    total+=Math.max(high-low,Math.abs(high-prev),Math.abs(low-prev));
   }
-
-  updateMarketPrices();
+  return total/period;
 }
-  
-  
-  
-
-
-function showPage(page){
-document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-const section=document.getElementById(page);
-if(section)section.classList.add("active");
-const titles={
-dashboard:"Crypto Dashboard",
-market:"Live Crypto Market",
-bots:"Crypto Trading Bots",
-radar:"Market Radar",
-open:"Open Trades",
-history:"Winning Trades",
-zones:"Smart Zones",
-about:"About TRADE ALGO"
-};
-document.getElementById("pageTitle").textContent=titles[page]||"TRADE ALGO";
-window.scrollTo(0,0);
+async function getCandles(symbol,interval,limit=100){
+  const data=await binanceFetch(`/fapi/v1/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`);
+  return data.slice(0,-1);
 }
 
-document.querySelectorAll("[data-page]").forEach(btn=>{
-btn.addEventListener("click",()=>showPage(btn.dataset.page));
-});
-document.querySelectorAll("[data-go]").forEach(btn=>{
-btn.addEventListener("click",()=>showPage(btn.dataset.go));
-});
-
-  window.onerror = function(message, source, line, column, error) {
-  document.body.insertAdjacentHTML(
-    "afterbegin",
-    `<div style="background:#ffdddd;color:#900;padding:15px;font-size:14px;position:relative;z-index:99999">
-      JAVASCRIPT ERROR: ${message}<br>
-      LINE: ${line}
-    </div>`
-  );
-};
-
-// ===================================
-// SUPABASE DATABASE CONNECTION
-// ===================================
-
-async function testSupabaseConnection() {
-  const supabaseUrl = "https://ekikijvklwfqqykkplwd.supabase.co";
-
-  const supabaseKey = "sb_publishable_FdbNUjYc38JtcifSONoq4g_EKXg987v";
-
-  try {
-    const response = await fetch(
-      supabaseUrl + "/rest/v1/signals?select=id&limit=1",
-      {
-        headers: {
-          apikey: supabaseKey,
-          Authorization: "Bearer " + supabaseKey
-        }
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(await response.text());
+/* SUPABASE */
+async function supabaseRequest(path,options={}){
+  const response=await fetch(SUPABASE_URL+"/rest/v1/"+path,{
+    ...options,
+    headers:{
+      "apikey":SUPABASE_KEY,
+      "Authorization":"Bearer "+SUPABASE_KEY,
+      "Content-Type":"application/json",
+      "Prefer":options.method==="POST"?"return=minimal":"return=representation",
+      ...(options.headers||{})
     }
-
-    console.log("SUPABASE CONNECTED SUCCESSFULLY");
-    alert("SUPABASE CONNECTED SUCCESSFULLY!");
-
-  } catch (error) {
-    console.error("SUPABASE ERROR:", error);
-    alert("SUPABASE CONNECTION ERROR: " + error.message);
+  });
+  if(!response.ok){
+    const message=await response.text();
+    throw new Error(message||"Supabase request failed");
+  }
+  if(response.status===204) return null;
+  const text=await response.text();
+  return text?JSON.parse(text):null;
+}
+async function checkDatabase(){
+  try{
+    await supabaseRequest("signals?select=id&limit=1");
+    dbConnected=true;
+    $("dbStatus").textContent="CONNECTED";
+    $("dbStatus").className="big green";
+  }catch(e){
+    dbConnected=false;
+    $("dbStatus").textContent="OFFLINE";
+    $("dbStatus").className="big red";
+    console.error("Supabase:",e.message);
   }
 }
-  // ===================================
-// SAVE TRADING SIGNAL TO SUPABASE
-// ===================================
-
-async function saveSignalToSupabase(signalData) {
-  const supabaseUrl =
-    "https://ekikijvklwfqqykkplwd.supabase.co";
-
-  const supabaseKey =
-    "sb_publishable_FdbNUjYc38JtcifSONoq4g_EKXg987v";
-
-  try {
-    const response = await fetch(
-      supabaseUrl + "/rest/v1/signals",
-      {
-        method: "POST",
-        headers: {
-          apikey: supabaseKey,
-          Authorization: "Bearer " + supabaseKey,
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        },
-        body: JSON.stringify(signalData)
-      }
-    );
-
-    if (!response.ok) {
-      throw new Error(await response.text());
-    }
-
-    console.log(
-      "SIGNAL SAVED:",
-      signalData.bot_name,
-      signalData.symbol,
-      signalData.signal
-    );
-
-  } catch (error) {
-    console.error("SIGNAL SAVE ERROR:", error);
+async function saveSignal(data){
+  try{
+    await supabaseRequest("signals",{
+      method:"POST",
+      body:JSON.stringify({
+        symbol:data.symbol,
+        bot_name:data.bot_name,
+        timeframe:data.timeframe,
+        signal:data.signal,
+        entry:data.entry,
+        stop_loss:data.sl,
+        target_1:data.tp1,
+        target_2:data.tp2,
+        rsi:data.rsi,
+        signal_strength:data.strength,
+        status:"ACTIVE"
+      })
+    });
+    console.log("Signal saved:",data.symbol,data.signal);
+  }catch(e){
+    console.error("Signal save failed:",e.message);
   }
 }
 
-testSupabaseConnection();
+/* SOUND */
+function playTradeAlgoSound(){
+  if(!soundEnabled) return;
+  try{
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AudioContext();
+    const oscillator=ctx.createOscillator();
+    const gain=ctx.createGain();
+    oscillator.connect(gain);gain.connect(ctx.destination);
+    oscillator.frequency.value=850;
+    gain.gain.setValueAtTime(0.15,ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);
+    oscillator.start();oscillator.stop(ctx.currentTime+0.45);
+  }catch(e){console.log(e)}
+}
+function toggleSound(){
+  soundEnabled=!soundEnabled;
+  $("soundButton").textContent=soundEnabled?"SOUND ENABLED":"ENABLE SOUND";
+  if(soundEnabled) playTradeAlgoSound();
+}
 
-renderBots();
-renderMarket();
-connectLive();
-startBTCMomentum();
-startCryptoTrend();
+/* BTC MOMENTUM ENGINE */
+async function runBTCMomentum(){
+  if(btcScanBusy) return;
+  btcScanBusy=true;
+  try{
+    const [five,fifteen]=await Promise.all([
+      getCandles("BTCUSDT","5m"),getCandles("BTCUSDT","15m")
+    ]);
+    const closes5=five.map(c=>Number(c[4]));
+    const closes15=fifteen.map(c=>Number(c[4]));
+    const ema9_5=calculateEMA(closes5,9),ema21_5=calculateEMA(closes5,21);
+    const ema9_15=calculateEMA(closes15,9),ema21_15=calculateEMA(closes15,21);
+    const rsi=calculateRSI(closes5,14);
+    const atr=calculateATR(five,14);
+    const last=five[five.length-1];
+    const close=Number(last[4]);
+    const volumes=five.slice(-21,-1).map(c=>Number(c[5]));
+    const avgVolume=volumes.reduce((a,b)=>a+b,0)/Math.max(volumes.length,1);
+    const volumeOK=Number(last[5])>avgVolume;
+    let signal="WAIT";
+    if(ema9_5>ema21_5 && ema9_15>ema21_15 && close>ema9_5 && rsi>=52 && rsi<=70 && volumeOK) signal="BUY";
+    if(ema9_5<ema21_5 && ema9_15<ema21_15 && close<ema9_5 && rsi>=30 && rsi<=48 && volumeOK) signal="SELL";
+
+    const entry=close;
+    const risk=atr*1.5;
+    const sl=signal==="BUY"?entry-risk:signal==="SELL"?entry+risk:null;
+    const tp1=signal==="BUY"?entry+risk*1.5:signal==="SELL"?entry-risk*1.5:null;
+    const tp2=signal==="BUY"?entry+risk*2:signal==="SELL"?entry-risk*2:null;
+
+    btcSignal={signal,entry,sl,tp1,tp2,rsi,strength:signal==="WAIT"?0:75,
+      timeframe:"5M + 15M",updated:timeNow()};
+    window.tradeAlgoSignal=btcSignal;
+    renderBTCSignal();
+    lastBTCScan=Date.now();
+    $("btcScanTime").textContent="Last scan: "+timeNow();
+    $("btcEngineStatus").textContent="ACTIVE";
+    $("btcEngineStatus").className="pill buy";
+
+    if(signal!=="WAIT" && signal!==previousBTCSignal){
+      playTradeAlgoSound();
+      await saveSignal({symbol:"BTCUSDT",bot_name:"BTC Momentum",...btcSignal});
+    }
+    previousBTCSignal=signal;
+  }catch(e){
+    console.error("BTC engine:",e);
+    $("btcEngineStatus").textContent="RETRYING";
+    $("btcEngineStatus").className="pill wait";
+  }finally{btcScanBusy=false}
+}
+
+/* CRYPTO TREND ENGINE */
+async function analyseTrendCoin(symbol){
+  const [one,four]=await Promise.all([
+    getCandles(symbol,"1h"),getCandles(symbol,"4h")
+  ]);
+  const c1=one.map(c=>Number(c[4]));
+  const c4=four.map(c=>Number(c[4]));
+  const ema20_1=calculateEMA(c1,20),ema50_1=calculateEMA(c1,50);
+  const ema20_4=calculateEMA(c4,20),ema50_4=calculateEMA(c4,50);
+  const rsi=calculateRSI(c1,14);
+  const atr=calculateATR(one,14);
+  let signal="WAIT";
+  if(ema20_1>ema50_1 && ema20_4>ema50_4 && rsi>=50 && rsi<=68) signal="BUY";
+  if(ema20_1<ema50_1 && ema20_4<ema50_4 && rsi>=32 && rsi<=50) signal="SELL";
+  const entry=c1[c1.length-1],risk=atr*1.5;
+  return {symbol,signal,entry,
+    sl:signal==="BUY"?entry-risk:signal==="SELL"?entry+risk:null,
+    tp1:signal==="BUY"?entry+risk*1.5:signal==="SELL"?entry-risk*1.5:null,
+    tp2:signal==="BUY"?entry+risk*2:signal==="SELL"?entry-risk*2:null,
+    rsi,strength:signal==="WAIT"?0:70,timeframe:"1H + 4H",updated:timeNow()};
+}
+async function runCryptoTrend(){
+  if(trendScanBusy) return;
+  trendScanBusy=true;
+  try{
+    const results=await Promise.all([
+      analyseTrendCoin("BTCUSDT"),analyseTrendCoin("ETHUSDT")
+    ]);
+    const active=results.filter(x=>x.signal!=="WAIT");
+    let chosen={signal:"WAIT"};
+    if(active.length===1) chosen=active[0];
+    else if(active.length===2 && active[0].signal===active[1].signal) chosen=active[0];
+
+    trendSignal=chosen;
+    renderTrendSignal();
+    lastTrendScan=Date.now();
+    $("trendScanTime").textContent="Last scan: "+timeNow();
+    $("trendEngineStatus").textContent="ACTIVE";
+    $("trendEngineStatus").className="pill buy";
+
+    if(chosen.signal!=="WAIT" && chosen.signal!==previousTrendSignal){
+      playTradeAlgoSound();
+      await saveSignal({symbol:chosen.symbol,bot_name:"Crypto Trend",...chosen});
+    }
+    previousTrendSignal=chosen.signal;
+  }catch(e){
+    console.error("Trend engine:",e);
+    $("trendEngineStatus").textContent="RETRYING";
+    $("trendEngineStatus").className="pill wait";
+  }finally{trendScanBusy=false}
+}
+
+/* SIGNAL DISPLAY */
+function setBadge(id,signal){
+  const el=$(id);
+  el.textContent=signal;
+  el.className="pill "+(signal==="BUY"?"buy":signal==="SELL"?"sell":"wait");
+}
+function renderBTCSignal(){
+  const s=btcSignal;
+  setBadge("btcSignalBadge",s.signal);
+  $("btcEntry").textContent=s.entry?"$"+shortMoney(s.entry):"--";
+  $("btcSL").textContent=s.sl?"$"+shortMoney(s.sl):"--";
+  $("btcTP1").textContent=s.tp1?"$"+shortMoney(s.tp1):"--";
+  $("btcTP2").textContent=s.tp2?"$"+shortMoney(s.tp2):"--";
+  $("btcRSI").textContent=s.rsi?s.rsi.toFixed(1):"--";
+  $("btcUpdated").textContent=s.updated||"--";
+  updateActiveSignals();
+}
+function renderTrendSignal(){
+  const s=trendSignal;
+  setBadge("trendSignalBadge",s.signal);
+  $("trendSymbol").textContent=s.symbol||"--";
+  $("trendEntry").textContent=s.entry?"$"+shortMoney(s.entry):"--";
+  $("trendSL").textContent=s.sl?"$"+shortMoney(s.sl):"--";
+  $("trendTP1").textContent=s.tp1?"$"+shortMoney(s.tp1):"--";
+  $("trendTP2").textContent=s.tp2?"$"+shortMoney(s.tp2):"--";
+  $("trendRSI").textContent=s.rsi?s.rsi.toFixed(1):"--";
+  updateActiveSignals();
+}
+function updateActiveSignals(){
+  const count=[btcSignal,trendSignal].filter(x=>x.signal==="BUY"||x.signal==="SELL").length;
+  $("activeSignals").textContent=count;
+}
+
+/* BOT DIRECTORY */
+function renderBots(){
+  const bots=[
+    {name:"BTC Momentum",pair:"BTCUSDT",tf:"5M / 15M",desc:"EMA + RSI + Volume momentum engine",status:"ACTIVE"},
+    {name:"Crypto Trend",pair:"BTC / ETH",tf:"1H / 4H",desc:"Multi-timeframe trend following",status:"ACTIVE"},
+    {name:"Dip Scalper",pair:"Top Coins",tf:"5M",desc:"Pullback and dip strategy",status:"SETUP MODE"},
+    {name:"Swing Trader",pair:"Top Coins",tf:"4H / 1D",desc:"Higher timeframe swing strategy",status:"SETUP MODE"},
+    {name:"Breakout Hunter",pair:"Top Coins",tf:"15M / 1H",desc:"Range breakout strategy",status:"SETUP MODE"},
+    {name:"Smart Reversal",pair:"Top Coins",tf:"15M / 1H",desc:"Trend reversal strategy",status:"SETUP MODE"}
+  ];
+  $("botsList").innerHTML=bots.map(b=>`
+    <div class="bot-card">
+      <div class="row"><h3>${b.name}</h3><span class="pill ${b.status==="ACTIVE"?"buy":"wait"}">${b.status}</span></div>
+      <p>${b.pair} · ${b.tf}</p><p>${b.desc}</p>
+    </div>`).join("");
+}
+
+/* DATABASE TABLES */
+async function loadHistory(){
+  try{
+    const rows=await supabaseRequest("signals?select=id,symbol,bot_name,signal,entry,stop_loss,status,created_at&order=created_at.desc&limit=50");
+    $("historyTable").innerHTML=rows.length?rows.map(x=>`
+      <tr><td>${new Date(x.created_at).toLocaleString()}</td><td>${x.bot_name}</td>
+      <td>${x.symbol}</td><td><span class="pill ${x.signal==="BUY"?"buy":x.signal==="SELL"?"sell":"wait"}">${x.signal}</span></td>
+      <td>${x.entry?"$"+shortMoney(x.entry):"--"}</td>
+      <td>${x.stop_loss?"$"+shortMoney(x.stop_loss):"--"}</td><td>${x.status||"--"}</td></tr>`).join("")
+      :'<tr><td colspan="7">No saved signals yet.</td></tr>';
+  }catch(e){
+    $("historyTable").innerHTML='<tr><td colspan="7">Could not load signal history. Check Supabase access policies.</td></tr>';
+    console.error(e);
+  }
+}
+async function loadTrades(){
+  try{
+    const rows=await supabaseRequest("trades?select=symbol,side,entry_price,quantity,status,opened_at&order=opened_at.desc&limit=50");
+    $("tradesTable").innerHTML=rows.length?rows.map(x=>`
+      <tr><td>${x.symbol}</td><td>${x.side}</td>
+      <td>${x.entry_price?"$"+shortMoney(x.entry_price):"--"}</td>
+      <td>${x.quantity??"--"}</td><td>${x.status}</td>
+      <td>${x.opened_at?new Date(x.opened_at).toLocaleString():"--"}</td></tr>`).join("")
+      :'<tr><td colspan="6">No trade records found. Signals are not automatically converted into trades.</td></tr>';
+  }catch(e){
+    $("tradesTable").innerHTML='<tr><td colspan="6">Could not load trades. Check Supabase access policies.</td></tr>';
+    console.error(e);
+  }
+}
+
+/* NEXT SCAN TIMER */
+setInterval(()=>{
+  if(!lastBTCScan){$("nextScan").textContent="--";return}
+  const remaining=Math.max(0,30-Math.floor((Date.now()-lastBTCScan)/1000));
+  $("nextScan").textContent=remaining+" sec";
+},1000);
+
+/* STARTUP */
+async function startTradeAlgo(){
+  renderBots();
+  await checkDatabase();
+  await loadMarket();
+  await Promise.all([runBTCMomentum(),runCryptoTrend()]);
+  setInterval(loadMarket,3000);
+  setInterval(runBTCMomentum,30000);
+  setInterval(runCryptoTrend,60000);
+}
+startTradeAlgo();
 </script>
 </body>
 </html>
