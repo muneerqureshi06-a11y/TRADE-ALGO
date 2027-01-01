@@ -291,17 +291,289 @@ const botList=[
 ["Breakout Hunter","Top Coins","15M / 1H","Breakout strategy"],
 ["Smart Reversal","Top Coins","15M / 1H","Reversal strategy"]
 ];
+  
+// ===================================
+// TRADE ALGO - BTC MOMENTUM ENGINE
+// ===================================
 
-function renderBots(){
-const html=botList.map(b=>`
-<div class="bot-card">
-<div class="bot-name">${b[0]}</div>
-<p class="bot-desc">${b[3]} · ${b[1]} · ${b[2]}</p>
-<div class="bot-footer"><span class="tag">SETUP MODE</span><span class="muted" style="font-size:10px">Not trading</span></div>
-</div>`).join("");
-document.getElementById("dashboardBots").innerHTML=html;
-document.getElementById("allBots").innerHTML=html;
+window.tradeAlgoSignal = {
+  signal: "WAIT",
+  entry: 0,
+  sl: 0,
+  tp1: 0,
+  tp2: 0,
+  timeframe: "5M",
+  updated: "--"
+};
+
+window.tradeAlgoSoundEnabled = false;
+window.tradeAlgoLastAlert = "";
+
+function enableTradeAlgoSound() {
+  window.tradeAlgoSoundEnabled = true;
+
+  const btn = document.getElementById("enableTradeSound");
+  if (btn) btn.textContent = "🔔 SOUND ENABLED";
+
+  playTradeAlgoSound();
 }
+
+function playTradeAlgoSound() {
+  if (!window.tradeAlgoSoundEnabled) return;
+
+  try {
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    const ctx = new AudioContext();
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+
+    oscillator.frequency.value = 850;
+    gain.gain.value = 0.12;
+
+    oscillator.start();
+    oscillator.stop(ctx.currentTime + 0.25);
+  } catch (e) {
+    console.log("Sound unavailable:", e);
+  }
+}
+
+function calculateEMA(values, period) {
+  const k = 2 / (period + 1);
+  let ema = values[0];
+  const result = [ema];
+
+  for (let i = 1; i < values.length; i++) {
+    ema = values[i] * k + ema * (1 - k);
+    result.push(ema);
+  }
+
+  return result;
+}
+
+function calculateRSI(values, period = 14) {
+  let gains = 0;
+  let losses = 0;
+
+  for (let i = values.length - period - 1;
+       i < values.length - 1; i++) {
+    const change = values[i + 1] - values[i];
+
+    if (change > 0) gains += change;
+    else losses -= change;
+  }
+
+  const avgGain = gains / period;
+  const avgLoss = losses / period;
+
+  if (avgLoss === 0) return 100;
+
+  const rs = avgGain / avgLoss;
+  return 100 - (100 / (1 + rs));
+}
+
+function calculateATR(candles, period = 14) {
+  let total = 0;
+
+  for (let i = candles.length - period - 1;
+       i < candles.length - 1; i++) {
+    const high = Number(candles[i][2]);
+    const low = Number(candles[i][3]);
+    const previousClose = Number(candles[i - 1][4]);
+
+    total += Math.max(
+      high - low,
+      Math.abs(high - previousClose),
+      Math.abs(low - previousClose)
+    );
+  }
+
+  return total / period;
+}
+
+async function runBTCMomentum() {
+  try {
+    const [fiveResponse, fifteenResponse] = await Promise.all([
+      fetch("https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=5m&limit=100", {cache:"no-store"}),
+      fetch("https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=15m&limit=100", {cache:"no-store"})
+    ]);
+
+    if (!fiveResponse.ok || !fifteenResponse.ok) {
+      throw new Error("Binance candle API error");
+    }
+
+    const fiveData = await fiveResponse.json();
+    const fifteenData = await fifteenResponse.json();
+
+    // Ignore the currently forming candle
+    const five = fiveData.slice(0, -1);
+    const fifteen = fifteenData.slice(0, -1);
+
+    const closes5 = five.map(c => Number(c[4]));
+    const closes15 = fifteen.map(c => Number(c[4]));
+
+    const ema9 = calculateEMA(closes5, 9);
+    const ema21 = calculateEMA(closes5, 21);
+
+    const ema9_15 = calculateEMA(closes15, 9);
+    const ema21_15 = calculateEMA(closes15, 21);
+
+    const rsi = calculateRSI(closes5, 14);
+    const atr = calculateATR(five, 14);
+
+    const last = five[five.length - 1];
+    const previous = five[five.length - 2];
+
+    const close = Number(last[4]);
+    const volume = Number(last[5]);
+
+    const averageVolume = five
+      .slice(-21, -1)
+      .reduce((sum, c) => sum + Number(c[5]), 0) / 20;
+
+    const upTrend =
+      ema9[ema9.length - 1] > ema21[ema21.length - 1] &&
+      ema9_15[ema9_15.length - 1] > ema21_15[ema21_15.length - 1];
+
+    const downTrend =
+      ema9[ema9.length - 1] < ema21[ema21.length - 1] &&
+      ema9_15[ema9_15.length - 1] < ema21_15[ema21_15.length - 1];
+
+    const buy =
+      upTrend &&
+      close > ema9[ema9.length - 1] &&
+      rsi >= 52 && rsi <= 70 &&
+      volume > averageVolume;
+
+    const sell =
+      downTrend &&
+      close < ema9[ema9.length - 1] &&
+      rsi >= 30 && rsi <= 48 &&
+      volume > averageVolume;
+
+    let signal = "WAIT";
+
+    if (buy) signal = "BUY";
+    if (sell) signal = "SELL";
+
+    const entry = close;
+    const sl = signal === "BUY"
+      ? entry - atr * 1.5
+      : entry + atr * 1.5;
+
+    const risk = Math.abs(entry - sl);
+
+    const tp1 = signal === "BUY"
+      ? entry + risk * 1.5
+      : entry - risk * 1.5;
+
+    const tp2 = signal === "BUY"
+      ? entry + risk * 2
+      : entry - risk * 2;
+
+    const signalKey = signal + "_" + last[0];
+
+    if (
+      signal !== "WAIT" &&
+      signalKey !== window.tradeAlgoLastAlert
+    ) {
+      window.tradeAlgoLastAlert = signalKey;
+      playTradeAlgoSound();
+    }
+
+    window.tradeAlgoSignal = {
+      signal,
+      entry,
+      sl,
+      tp1,
+      tp2,
+      timeframe: "5M + 15M",
+      rsi,
+      updated: new Date().toLocaleTimeString()
+    };
+
+    renderBots();
+
+  } catch (error) {
+    console.error("BTC Momentum Error:", error);
+  }
+}
+
+function startBTCMomentum() {
+  if (window.btcMomentumTimer) {
+    clearInterval(window.btcMomentumTimer);
+  }
+
+  runBTCMomentum();
+
+  window.btcMomentumTimer = setInterval(
+    runBTCMomentum,
+    30000
+  );
+}
+
+
+
+function renderBots() {
+  const s = window.tradeAlgoSignal;
+
+  const signalColor =
+    s.signal === "BUY" ? "#16c784" :
+    s.signal === "SELL" ? "#ea3943" : "#999";
+
+  const price = n =>
+    Number(n).toLocaleString("en-US", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+  const btcCard = `
+    <div class="bot-card">
+      <div class="bot-name">BTC Momentum</div>
+      <p class="bot-desc">
+        BTCUSDT · 5M / 15M · EMA + RSI + Volume
+      </p>
+
+      <div style="font-size:23px;font-weight:bold;color:${signalColor};margin:12px 0">
+        ${s.signal}
+      </div>
+
+      <div class="bot-desc">Entry: $${price(s.entry)}</div>
+      <div class="bot-desc">Stop Loss: $${price(s.sl)}</div>
+      <div class="bot-desc">Target 1: $${price(s.tp1)}</div>
+      <div class="bot-desc">Target 2: $${price(s.tp2)}</div>
+      <div class="bot-desc">RSI: ${s.rsi ? s.rsi.toFixed(1) : "--"}</div>
+      <div class="bot-desc">Updated: ${s.updated}</div>
+
+      <button id="enableTradeSound"
+        onclick="enableTradeAlgoSound()">
+        🔔 ENABLE SOUND
+      </button>
+    </div>
+  `;
+
+  const otherBots = botList.slice(1).map(b => `
+    <div class="bot-card">
+      <div class="bot-name">${b[0]}</div>
+      <p class="bot-desc">${b[3]} · ${b[1]} · ${b[2]}</p>
+      <div class="bot-footer">
+        <span class="tag">SETUP MODE</span>
+        <span class="muted">Not trading</span>
+      </div>
+    </div>
+  `).join("");
+
+  document.getElementById("dashboardBots").innerHTML =
+    btcCard + otherBots;
+
+  document.getElementById("allBots").innerHTML =
+    btcCard + otherBots;
+}
+  
 
 function priceFormat(value){
 return Number(value).toLocaleString("en-US",{
@@ -457,6 +729,7 @@ btn.addEventListener("click",()=>showPage(btn.dataset.go));
 renderBots();
 renderMarket();
 connectLive();
+startBTCMomentum();
 </script>
 </body>
 </html>
