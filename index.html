@@ -741,6 +741,7 @@ async function scanOneCoin(symbol) {
   }
 }
 
+let previousTop10Signals = {};  
 async function runTop10Scanner() {
   if (top10ScanBusy) return;
 
@@ -751,9 +752,31 @@ async function runTop10Scanner() {
       SYMBOLS.map(symbol => scanOneCoin(symbol))
     );
 
-    results.forEach(result => {
-      top10Results[result.symbol] = result;
+    for (const result of results) {
+  top10Results[result.symbol] = result;
+
+  if (
+  (result.signal === "BUY" || result.signal === "SELL") &&
+  previousTop10Signals[result.symbol] !== result.signal
+) {
+
+    await saveSignal({
+      symbol: result.symbol,
+      bot_name: "Top 10 Scanner",
+      timeframe: "5M + 15M",
+      signal: result.signal,
+      entry: result.entry,
+      sl: result.sl,
+      tp1: result.tp1,
+      tp2: result.tp2,
+      tp3: result.tp3,
+      tp4: result.tp4,
+      rsi: result.rsi,
+      strength: result.score
     });
+    previousTop10Signals[result.symbol] = result.signal;
+  }
+    }
 
     renderRadar();
 
