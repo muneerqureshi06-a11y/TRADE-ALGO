@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,182 +7,121 @@
 <meta name="theme-color" content="#080d1b">
 <title>TRADE ALGO | Crypto Intelligence</title>
 <style>
-:root{
- --bg:#080d1b;--panel:#111a2d;--panel2:#18243b;--border:#293957;
- --green:#24d18b;--red:#ff5b6b;--yellow:#f5c451;--text:#eef3ff;--muted:#91a0bb;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
-button{cursor:pointer;font:inherit}
-.app{display:flex;min-height:100vh}
-.sidebar{width:230px;background:#0b1222;border-right:1px solid var(--border);padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5}
-.logo{font-size:22px;font-weight:900;color:var(--yellow);margin:5px 8px 4px}
-.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+:root{--bg:#080d1b;--panel:#111a2d;--panel2:#18243b;--border:#293957;--green:#24d18b;--red:#ff5b6b;--yellow:#f5c451;--text:#eef3ff;--muted:#91a0bb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}button{cursor:pointer;font:inherit}
+.app{display:flex;min-height:100vh}.sidebar{width:230px;background:#0b1222;border-right:1px solid var(--border);padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5}
+.logo{font-size:22px;font-weight:900;color:var(--yellow);margin:5px 8px}.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
 .nav{margin-top:30px}.nav button{display:block;width:100%;text-align:left;padding:13px 14px;margin:5px 0;border:0;border-radius:9px;background:transparent;color:var(--muted);font-size:14px}
-.nav button.active,.nav button:hover{background:#202d49;color:var(--yellow)}
-.sidebar-foot{position:absolute;bottom:20px;left:20px;color:var(--muted);font-size:11px;line-height:1.7}
-.main{margin-left:230px;width:calc(100% - 230px);padding:22px 25px 60px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
-h1{font-size:23px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:6px}
-.status{font-size:12px;color:var(--green);background:#102a2a;padding:9px 12px;border:1px solid #24534d;border-radius:20px}
-.page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.nav button.active,.nav button:hover{background:#202d49;color:var(--yellow)}.sidebar-foot{position:absolute;bottom:20px;left:20px;color:var(--muted);font-size:11px;line-height:1.7}
+.main{margin-left:230px;width:calc(100% - 230px);padding:22px 25px 60px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+h1{font-size:23px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:6px}.status{font-size:12px;color:var(--green);background:#102a2a;padding:9px 12px;border:1px solid #24534d;border-radius:20px}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .card,.bot-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:17px;margin-bottom:14px;min-width:0}
-.card-title{font-size:12px;color:var(--muted);margin-bottom:12px}.big{font-size:25px;font-weight:800}
-.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.section-title{font-size:17px;margin:22px 0 12px}
-.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#202d49;color:var(--muted)}
-.pill.buy{color:var(--green);background:#10352c}.pill.sell{color:var(--red);background:#3b202b}.pill.wait{color:var(--yellow);background:#3a321d}
-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
-th{text-align:left;color:var(--muted);font-weight:500;padding:12px 9px;border-bottom:1px solid var(--border)}
-td{padding:12px 9px;border-bottom:1px solid #202d45}
-.table-wrap{overflow-x:auto}.bot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card-title{font-size:12px;color:var(--muted);margin-bottom:12px}.big{font-size:25px;font-weight:800}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.section-title{font-size:17px;margin:22px 0 12px}
+.pill{font-size:11px;padding:5px 9px;border-radius:20px;background:#202d49;color:var(--muted)}.pill.buy{color:var(--green);background:#10352c}.pill.sell{color:var(--red);background:#3b202b}.pill.wait{color:var(--yellow);background:#3a321d}
+table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th{text-align:left;color:var(--muted);font-weight:500;padding:12px 9px;border-bottom:1px solid var(--border)}
+td{padding:12px 9px;border-bottom:1px solid #202d45}.table-wrap{overflow-x:auto}.bot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .bot-card h3{font-size:15px;margin:0 0 6px}.bot-card p{font-size:12px;color:var(--muted);margin:5px 0}
-.signal-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
-.signal-details div{background:#0b1427;padding:10px;border-radius:8px;min-width:0}
+.signal-details{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.signal-details div{background:#0b1427;padding:10px;border-radius:8px;min-width:0}
 .signal-details small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.signal-details b{font-size:12px;overflow-wrap:anywhere}
 .action,.filter-btn{border:1px solid var(--border);background:#1a2944;color:var(--yellow);padding:9px 13px;border-radius:8px;font-size:12px}
-.action:hover,.filter-btn:hover{background:#263858}.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
-.filter-btn.active{background:var(--yellow);color:#111827;font-weight:bold}
+.action:hover,.filter-btn:hover{background:#263858}.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.filter-btn.active{background:var(--yellow);color:#111827;font-weight:bold}
 .notice{padding:13px;border:1px solid #665322;background:#292414;border-radius:9px;color:#f3df9a;font-size:12px;line-height:1.6}
-.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}
-.mobile-nav{display:none}.loader{color:var(--muted);font-size:12px}
-.metric{font-size:12px;color:var(--muted);margin-top:7px}.positive{color:var(--green)}.negative{color:var(--red)}
+.footer-note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:15px}.mobile-nav{display:none}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.main{padding:18px;margin-left:205px;width:calc(100% - 205px)}.sidebar{width:205px}}
-@media(max-width:650px){
- .sidebar{display:none}.main{margin:0;width:100%;padding:16px 12px 86px}
- .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b1222;border-top:1px solid var(--border);z-index:10;justify-content:space-around;padding:7px 2px}
- .mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 3px}
- .mobile-nav button.active{color:var(--yellow)}.bot-grid{grid-template-columns:1fr}h1{font-size:20px}.big{font-size:22px}
-}
+@media(max-width:650px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px 12px 86px}
+.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b1222;border-top:1px solid var(--border);z-index:10;justify-content:space-around;padding:7px 2px}
+.mobile-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 3px}.mobile-nav button.active{color:var(--yellow)}
+.bot-grid{grid-template-columns:1fr}h1{font-size:20px}.big{font-size:22px}}
 </style>
 </head>
 <body>
 <div class="app">
 <aside class="sidebar">
- <div class="logo">TRADE ALGO<small>CRYPTO INTELLIGENCE</small></div>
- <div class="nav">
-  <button class="active" data-page="dashboard">▦ Dashboard</button>
-  <button data-page="market">◈ Live Market</button>
-  <button data-page="bots">◉ Trading Bots</button>
-  <button data-page="radar">⌕ Market Radar</button>
-  <button data-page="trades">⇄ Paper Trades</button>
-  <button data-page="history">▤ Signal History</button>
-  <button data-page="analytics">▥ Analytics</button>
-  <button data-page="about">ⓘ About</button>
- </div>
- <div class="sidebar-foot">TRADE ALGO v3.0<br>Crypto Only · Binance Futures</div>
+<div class="logo">TRADE ALGO<small>CRYPTO INTELLIGENCE</small></div>
+<div class="nav">
+<button class="active" data-page="dashboard">▦ Dashboard</button>
+<button data-page="market">◈ Live Market</button>
+<button data-page="bots">◉ Trading Bots</button>
+<button data-page="radar">⌕ Market Radar</button>
+<button data-page="trades">⇄ Paper Trades</button>
+<button data-page="history">▤ Signal History</button>
+<button data-page="analytics">▥ Analytics</button>
+<button data-page="about">ⓘ About</button>
+</div>
+<div class="sidebar-foot">TRADE ALGO v4.0<br>Crypto Only · Binance Futures</div>
 </aside>
 <main class="main">
 <header class="topbar">
- <div><h1 id="pageTitle">Dashboard</h1><div class="sub">Crypto market intelligence · Binance USDⓈ-M Futures</div></div>
- <div class="status" id="connectionStatus">● CONNECTING...</div>
+<div><h1 id="pageTitle">Dashboard</h1><div class="sub">Crypto market intelligence · Binance USDⓈ-M Futures</div></div>
+<div class="status" id="connectionStatus">● CONNECTING...</div>
 </header>
 
 <section class="page active" id="dashboard">
- <div class="grid">
-  <div class="card"><div class="card-title">BTC / USDT LIVE PRICE</div><div class="big" id="btcPrice">--</div><div class="sub" id="btcChange">Connecting...</div></div>
-  <div class="card"><div class="card-title">MARKETS TRACKED</div><div class="big" id="marketCount">10</div><div class="sub">USDT Perpetual pairs</div></div>
-  <div class="card"><div class="card-title">ACTIVE SIGNALS</div><div class="big green" id="activeSignals">0</div><div class="sub">Current bot signals</div></div>
-  <div class="card"><div class="card-title">DATABASE</div><div class="big" style="font-size:17px" id="dbStatus">CHECKING</div><div class="sub">Supabase connection</div></div>
- </div>
- <h2 class="section-title">Live Trading Engines</h2>
- <div class="grid">
-  <div class="card"><div class="card-title">BTC MOMENTUM</div><div class="row"><b>5M + 15M</b><span class="pill wait" id="btcEngineStatus">SCANNING</span></div><p class="sub" id="btcScanTime">Waiting for scan...</p></div>
-  <div class="card"><div class="card-title">CRYPTO TREND</div><div class="row"><b>1H + 4H</b><span class="pill wait" id="trendEngineStatus">SCANNING</span></div><p class="sub" id="trendScanTime">Waiting for scan...</p></div>
-  <div class="card"><div class="card-title">PRICE STREAM</div><div class="row"><b class="green" id="feedStatus">CONNECTING</b><span class="pill">WEBSOCKET</span></div><p class="sub" id="feedDetail">Waiting for Binance stream</p></div>
-  <div class="card"><div class="card-title">NEXT BTC SCAN</div><div class="big" id="nextScan">--</div><div class="sub">Approximate countdown</div></div>
- </div>
- <h2 class="section-title">Main Trading Signals</h2>
- <div class="bot-grid">
-  <div class="bot-card"><div class="row"><h3>BTC Momentum</h3><span class="pill wait" id="btcSignalBadge">WAIT</span></div><p>BTCUSDT · 5M / 15M · EMA + RSI + Volume</p>
-   <div class="signal-details">
-    <div><small>ENTRY</small><b id="btcEntry">--</b></div><div><small>STOP LOSS</small><b id="btcSL">--</b></div><div><small>RSI</small><b id="btcRSI">--</b></div>
-    <div><small>TARGET 1</small><b id="btcTP1">--</b></div><div><small>TARGET 2</small><b id="btcTP2">--</b></div><div><small>UPDATED</small><b id="btcUpdated">--</b></div>
-   </div>
-  </div>
-  <div class="bot-card"><div class="row"><h3>Crypto Trend</h3><span class="pill wait" id="trendSignalBadge">WAIT</span></div><p>BTC / ETH · 1H / 4H · EMA + RSI</p>
-   <div class="signal-details">
-    <div><small>SYMBOL</small><b id="trendSymbol">--</b></div><div><small>ENTRY</small><b id="trendEntry">--</b></div><div><small>STOP LOSS</small><b id="trendSL">--</b></div>
-    <div><small>TARGET 1</small><b id="trendTP1">--</b></div><div><small>TARGET 2</small><b id="trendTP2">--</b></div><div><small>RSI</small><b id="trendRSI">--</b></div>
-   </div>
-  </div>
- </div>
- <h2 class="section-title">Top 10 Market Snapshot</h2>
- <div class="card table-wrap"><table><thead><tr><th>PAIR</th><th>LIVE PRICE</th><th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th><th>QUOTE VOLUME</th></tr></thead><tbody id="dashboardMarkets"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
- <div class="notice">Research and paper-trading dashboard only. Signals are not guaranteed recommendations. No real orders are placed.</div>
-</section>
-
-<section class="page" id="market">
- <h2 class="section-title">Live Crypto Prices</h2>
- <div class="card table-wrap"><table><thead><tr><th>SYMBOL</th><th>LAST PRICE</th><th>24H CHANGE</th><th>HIGH</th><th>LOW</th><th>QUOTE VOLUME</th></tr></thead><tbody id="marketTable"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
- <p class="footer-note">Last price is streamed from Binance USDⓈ-M Futures. 24-hour statistics update from Binance ticker stream. TradingView may show a different exchange or price type.</p>
-</section>
-
-<section class="page" id="bots">
- <h2 class="section-title">Trading Bots & Scanners</h2><div class="bot-grid" id="botsList"></div>
- <p class="footer-note">Implemented engines calculate research signals using public market candles. Other listed engines are marked planned until their strategy is implemented and tested.</p>
-</section>
-
-<section class="page" id="radar">
- <h2 class="section-title">Market Radar · Top 10</h2>
- <div class="filter-bar">
-  <button class="filter-btn active" data-filter="ALL">ALL</button><button class="filter-btn" data-filter="BUY">BUY</button><button class="filter-btn" data-filter="SELL">SELL</button><button class="filter-btn" data-filter="WAIT">WAIT</button>
- </div>
- <div class="card table-wrap"><table><thead><tr><th>PAIR</th><th>LIVE PRICE</th><th>SIGNAL</th><th>ENTRY</th><th>SL</th><th>TP1</th><th>TP2</th><th>TP3</th><th>TP4</th><th>RSI</th><th>STRENGTH</th><th>UPDATED</th></tr></thead><tbody id="radarTable"><tr><td colspan="12">Scanning...</td></tr></tbody></table></div>
- <p class="footer-note">Scanner analysis runs on completed 5-minute and 15-minute candles. Prices in the live price column stream independently.</p>
-</section>
-
-<section class="page" id="trades">
- <h2 class="section-title">Paper Trades</h2>
- <div class="grid">
-  <div class="card"><div class="card-title">OPEN TRADES</div><div class="big" id="openTradeCount">0</div></div>
-  <div class="card"><div class="card-title">CLOSED TRADES</div><div class="big" id="closedTradeCount">0</div></div>
-  <div class="card"><div class="card-title">REALIZED P&L (USDT)</div><div class="big" id="realizedPnl">0.00</div></div>
-  <div class="card"><div class="card-title">UNREALIZED P&L (USDT)</div><div class="big" id="unrealizedPnl">0.00</div></div>
- </div>
- <div class="card table-wrap"><table><thead><tr><th>SYMBOL</th><th>SIDE</th><th>ENTRY</th><th>LIVE PRICE</th><th>QTY</th><th>P&L USDT</th><th>STATUS</th><th>EXIT REASON</th><th>OPENED</th></tr></thead><tbody id="tradesTable"><tr><td colspan="9">Loading...</td></tr></tbody></table></div>
- <p class="footer-note">Paper trades use a simulated 50 USDT notional per signal. Trade updates are calculated by this browser and stored in Supabase; keep the dashboard open for continuous monitoring.</p>
-</section>
-
-<section class="page" id="history">
- <h2 class="section-title">Signal History</h2>
- <div class="card table-wrap"><table><thead><tr><th>TIME</th><th>BOT</th><th>SYMBOL</th><th>SIGNAL</th><th>ENTRY</th><th>STOP LOSS</th><th>STATUS</th></tr></thead><tbody id="historyTable"><tr><td colspan="7">Loading...</td></tr></tbody></table></div>
-</section>
-
-<section class="page" id="analytics">
- <h2 class="section-title">Performance Analytics</h2>
- <div class="grid">
-  <div class="card"><div class="card-title">TOTAL PAPER TRADES</div><div class="big" id="aTotal">0</div></div>
-  <div class="card"><div class="card-title">WIN RATE</div><div class="big" id="aWinRate">0%</div></div>
-  <div class="card"><div class="card-title">WINS</div><div class="big green" id="aWins">0</div></div>
-  <div class="card"><div class="card-title">LOSSES</div><div class="big red" id="aLosses">0</div></div>
- </div>
- <div class="grid">
-  <div class="card"><div class="card-title">REALIZED P&L (USDT)</div><div class="big" id="aPnl">0.00</div></div>
-  <div class="card"><div class="card-title">OPEN POSITIONS</div><div class="big" id="aOpen">0</div></div>
- </div>
- <p class="footer-note">Analytics are based only on paper-trade records saved in this Supabase project. They are not audited trading results.</p>
-</section>
-
-<section class="page" id="about">
- <h2 class="section-title">About TRADE ALGO</h2>
- <div class="card"><h3 class="yellow">Crypto Intelligence Platform</h3><p class="sub">Real-time crypto market monitoring, technical signal research and simulated paper-trade tracking.</p>
-  <p>• Binance USDⓈ-M Futures live WebSocket prices</p><p>• BTC Momentum · 5M / 15M</p><p>• Crypto Trend · 1H / 4H</p><p>• Top 10 multi-coin scanner · 5M / 15M</p><p>• Supabase signal and paper-trade storage</p><p>• Paper-trade SL / target monitoring</p><p>• Performance analytics and optional sound alerts</p>
-  <div class="notice">Auto trading is not enabled. This website does not place real orders. Never put Binance secret keys in frontend code. Public Supabase keys are intended for client use only when Row Level Security and policies are configured safely.</div>
- </div>
- <div class="card"><div class="row"><b>Sound Alerts</b><button class="action" id="soundButton">ENABLE SOUND</button></div><p class="sub">Plays a tone when a signal changes to BUY or SELL. Browser sound requires a user tap to enable.</p></div>
-</section>
-</main>
+<div class="grid">
+<div class="card"><div class="card-title">BTC / USDT LIVE PRICE</div><div class="big" id="btcPrice">--</div><div class="sub" id="btcChange">Connecting...</div></div>
+<div class="card"><div class="card-title">MARKETS TRACKED</div><div class="big">10</div><div class="sub">USDT Perpetual pairs</div></div>
+<div class="card"><div class="card-title">ACTIVE SIGNALS</div><div class="big green" id="activeSignals">0</div><div class="sub">Current bot signals</div></div>
+<div class="card"><div class="card-title">DATABASE</div><div class="big" style="font-size:17px" id="dbStatus">CHECKING</div><div class="sub">Supabase connection</div></div>
 </div>
-<nav class="mobile-nav">
- <button class="active" data-page="dashboard">▦<br>Home</button><button data-page="market">◈<br>Market</button><button data-page="bots">◉<br>Bots</button><button data-page="radar">⌕<br>Radar</button><button data-page="trades">⇄<br>Trades</button>
-</nav>
+<h2 class="section-title">Live Trading Engines</h2>
+<div class="grid">
+<div class="card"><div class="card-title">BTC MOMENTUM</div><div class="row"><b>5M + 15M</b><span class="pill wait" id="btcEngineStatus">SCANNING</span></div><p class="sub" id="btcScanTime">Waiting...</p></div>
+<div class="card"><div class="card-title">CRYPTO TREND</div><div class="row"><b>1H + 4H</b><span class="pill wait" id="trendEngineStatus">SCANNING</span></div><p class="sub" id="trendScanTime">Waiting...</p></div>
+<div class="card"><div class="card-title">FIBONACCI SWING FLIP</div><div class="row"><b>BTC · 5M</b><span class="pill wait" id="fibEngineStatus">SCANNING</span></div><p class="sub" id="fibScanTime">Waiting...</p></div>
+<div class="card"><div class="card-title">PRICE STREAM</div><div class="row"><b class="green" id="feedStatus">CONNECTING</b><span class="pill">WEBSOCKET</span></div><p class="sub" id="feedDetail">Waiting for Binance stream</p></div>
+</div>
+<h2 class="section-title">Main Trading Signals</h2>
+<div class="bot-grid">
+<div class="bot-card"><div class="row"><h3>BTC Momentum</h3><span class="pill wait" id="btcSignalBadge">WAIT</span></div><p>BTCUSDT · 5M / 15M · EMA + RSI + Volume</p><div class="signal-details">
+<div><small>ENTRY</small><b id="btcEntry">--</b></div><div><small>STOP LOSS</small><b id="btcSL">--</b></div><div><small>RSI</small><b id="btcRSI">--</b></div><div><small>TARGET 1</small><b id="btcTP1">--</b></div><div><small>TARGET 2</small><b id="btcTP2">--</b></div><div><small>UPDATED</small><b id="btcUpdated">--</b></div></div></div>
+<div class="bot-card"><div class="row"><h3>Crypto Trend</h3><span class="pill wait" id="trendSignalBadge">WAIT</span></div><p>BTC / ETH · 1H / 4H · EMA + RSI</p><div class="signal-details">
+<div><small>SYMBOL</small><b id="trendSymbol">--</b></div><div><small>ENTRY</small><b id="trendEntry">--</b></div><div><small>STOP LOSS</small><b id="trendSL">--</b></div><div><small>TARGET 1</small><b id="trendTP1">--</b></div><div><small>TARGET 2</small><b id="trendTP2">--</b></div><div><small>RSI</small><b id="trendRSI">--</b></div></div></div>
+<div class="bot-card"><div class="row"><h3>Fibonacci Swing Flip</h3><span class="pill wait" id="fibSignalBadge">WAIT</span></div><p>BTCUSDT · 5M · Confirmed swing + 38.2% flip</p><div class="signal-details">
+<div><small>ENTRY</small><b id="fibEntry">--</b></div><div><small>STOP LOSS</small><b id="fibSL">--</b></div><div><small>BREAK LEVEL</small><b id="fibLevel">--</b></div><div><small>TARGET 1</small><b id="fibTP1">--</b></div><div><small>TARGET 2</small><b id="fibTP2">--</b></div><div><small>TARGET 3</small><b id="fibTP3">--</b></div></div></div>
+</div>
+<h2 class="section-title">Top 10 Market Snapshot</h2>
+<div class="card table-wrap"><table><thead><tr><th>PAIR</th><th>LIVE PRICE</th><th>24H CHANGE</th><th>24H HIGH</th><th>24H LOW</th><th>QUOTE VOLUME</th></tr></thead><tbody id="dashboardMarkets"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+<div class="notice">Research and paper-trading dashboard only. Signals are not guaranteed recommendations. No real orders are placed.</div>
+</section>
+
+<section class="page" id="market"><h2 class="section-title">Live Crypto Prices</h2><div class="card table-wrap"><table><thead><tr><th>SYMBOL</th><th>LAST PRICE</th><th>24H CHANGE</th><th>HIGH</th><th>LOW</th><th>QUOTE VOLUME</th></tr></thead><tbody id="marketTable"></tbody></table></div><p class="footer-note">Binance Futures ticker stream. TradingView may show a different exchange or price type.</p></section>
+
+<section class="page" id="bots"><h2 class="section-title">Trading Bots & Scanners</h2><div class="bot-grid" id="botsList"></div><p class="footer-note">Planned bots are not active until their strategies are implemented.</p></section>
+
+<section class="page" id="radar"><h2 class="section-title">Market Radar · Top 10</h2>
+<div class="filter-bar"><button class="filter-btn active" data-filter="ALL">ALL</button><button class="filter-btn" data-filter="BUY">BUY</button><button class="filter-btn" data-filter="SELL">SELL</button><button class="filter-btn" data-filter="WAIT">WAIT</button></div>
+<div class="card table-wrap"><table><thead><tr><th>PAIR</th><th>LIVE PRICE</th><th>SIGNAL</th><th>ENTRY</th><th>SL</th><th>TP1</th><th>TP2</th><th>TP3</th><th>TP4</th><th>RSI</th><th>STRENGTH</th><th>UPDATED</th></tr></thead><tbody id="radarTable"></tbody></table></div>
+</section>
+
+<section class="page" id="trades"><h2 class="section-title">Paper Trade Tracker</h2>
+<div class="grid">
+<div class="card"><div class="card-title">OPEN TRADES</div><div class="big" id="openTradeCount">0</div></div>
+<div class="card"><div class="card-title">CLOSED TRADES</div><div class="big" id="closedTradeCount">0</div></div>
+<div class="card"><div class="card-title">REALIZED P&L (USDT)</div><div class="big" id="realizedPnl">0.00</div></div>
+<div class="card"><div class="card-title">UNREALIZED P&L (USDT)</div><div class="big" id="unrealizedPnl">0.00</div></div>
+</div>
+<div class="card table-wrap"><table><thead><tr><th>SYMBOL</th><th>SIDE</th><th>ENTRY</th><th>LIVE PRICE</th><th>INITIAL QTY</th><th>REMAINING QTY</th><th>PNL USDT</th><th>PNL %</th><th>TARGET STATUS</th><th>STATUS</th><th>EXIT REASON</th><th>OPENED</th></tr></thead><tbody id="tradesTable"></tbody></table></div>
+<p class="footer-note">Each paper trade uses 50 USDT simulated capital, without leverage. TP1/TP2 partial exits and TP3 final exit for Fibonacci trades. Existing four-target bots use 25% at each target.</p>
+</section>
+
+<section class="page" id="history"><h2 class="section-title">Signal History</h2><div class="card table-wrap"><table><thead><tr><th>TIME</th><th>BOT</th><th>SYMBOL</th><th>SIGNAL</th><th>ENTRY</th><th>STOP LOSS</th><th>STATUS</th></tr></thead><tbody id="historyTable"></tbody></table></div></section>
+
+<section class="page" id="analytics"><h2 class="section-title">Performance Analytics</h2>
+<div class="grid"><div class="card"><div class="card-title">TOTAL PAPER TRADES</div><div class="big" id="aTotal">0</div></div><div class="card"><div class="card-title">WIN RATE</div><div class="big" id="aWinRate">0%</div></div><div class="card"><div class="card-title">WINS</div><div class="big green" id="aWins">0</div></div><div class="card"><div class="card-title">LOSSES</div><div class="big red" id="aLosses">0</div></div></div>
+<div class="grid"><div class="card"><div class="card-title">REALIZED P&L (USDT)</div><div class="big" id="aPnl">0.00</div></div><div class="card"><div class="card-title">OPEN POSITIONS</div><div class="big" id="aOpen">0</div></div></div>
+</section>
+
+<section class="page" id="about"><h2 class="section-title">About TRADE ALGO</h2><div class="card"><h3 class="yellow">Crypto Intelligence Platform</h3><p class="sub">Real-time crypto monitoring, technical signals and paper-trade tracking.</p>
+<p>• Binance Futures live ticker stream</p><p>• BTC Momentum · 5M / 15M</p><p>• Crypto Trend · 1H / 4H</p><p>• Top 10 Scanner · 5M / 15M</p><p>• Fibonacci Swing Flip · BTC 5M</p><p>• Partial profit and P&L percentage tracker</p><p>• Supabase signal and trade storage</p>
+<div class="notice">No real orders are placed. Never put Binance secret keys in frontend code. Supabase public keys require safe RLS policies.</div></div>
+<div class="card"><div class="row"><b>Sound Alerts</b><button class="action" id="soundButton">ENABLE SOUND</button></div><p class="sub">Browser sound requires a user tap.</p></div></section>
+</main></div>
+<nav class="mobile-nav"><button class="active" data-page="dashboard">▦<br>Home</button><button data-page="market">◈<br>Market</button><button data-page="bots">◉<br>Bots</button><button data-page="radar">⌕<br>Radar</button><button data-page="trades">⇄<br>Trades</button></nav>
 
 <script>
 "use strict";
-/* CONFIG: retain the existing public Supabase project connection. */
 const BINANCE_REST="https://fapi.binance.com";
 const BINANCE_WS="wss://fstream.binance.com/ws/!ticker@arr";
 const SUPABASE_URL="https://ekikijvklwfqqykkplwd.supabase.co";
@@ -192,195 +132,75 @@ const money=n=>Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maxi
 const shortMoney=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:6});
 const timeNow=()=>new Date().toLocaleTimeString();
 let marketData={},soundEnabled=false,dbConnected=false,ws=null,wsRetryTimer=null,restFallbackTimer=null;
-let btcSignal={signal:"WAIT"},trendSignal={signal:"WAIT"},previousBTCSignal="WAIT",previousTrendSignal="WAIT";
-let lastBTCScan=0,lastTrendScan=0,btcScanBusy=false,trendScanBusy=false,top10ScanBusy=false;
-let top10Results={},previousTop10Signals={},radarFilter="ALL",tradesCache=[],tradeUpdateBusy=false;
-let lastMarketRender=0;
+let btcSignal={signal:"WAIT"},trendSignal={signal:"WAIT"},fibSignal={signal:"WAIT"};
+let previousBTCSignal="WAIT",previousTrendSignal="WAIT",previousFibKey="";
+let lastBTCScan=0,btcScanBusy=false,trendScanBusy=false,top10ScanBusy=false,fibScanBusy=false;
+let top10Results={},previousTop10Signals={},radarFilter="ALL",tradesCache=[],tradeUpdateBusy=false,lastMarketRender=0;
 
-function safeText(id,value){if($(id))$(id).textContent=value}
-function setConnection(ok,detail){
- safeText("connectionStatus",ok?"● LIVE STREAM":"● RECONNECTING");
- $("connectionStatus").style.color=ok?"var(--green)":"var(--yellow)";
- safeText("feedStatus",ok?"LIVE":"RECONNECTING");
- $("feedStatus").style.color=ok?"var(--green)":"var(--yellow)";
- safeText("feedDetail",detail||"Binance Futures WebSocket");
-}
-async function binanceFetch(path){
- const r=await fetch(BINANCE_REST+path);
- if(!r.ok)throw new Error("Binance API "+r.status);
- return r.json();
-}
+function safeText(id,v){if($(id))$(id).textContent=v}
+function setConnection(ok,detail){safeText("connectionStatus",ok?"● LIVE STREAM":"● RECONNECTING");$("connectionStatus").style.color=ok?"var(--green)":"var(--yellow)";safeText("feedStatus",ok?"LIVE":"RECONNECTING");safeText("feedDetail",detail||"Binance WebSocket")}
+async function binanceFetch(path){const r=await fetch(BINANCE_REST+path);if(!r.ok)throw Error("Binance API "+r.status);return r.json()}
 function openPage(page){
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  const titles={dashboard:"Dashboard",market:"Live Market",bots:"Trading Bots",radar:"Market Radar",trades:"Paper Trades",history:"Signal History",analytics:"Analytics",about:"About TRADE ALGO"};
  safeText("pageTitle",titles[page]||"Dashboard");
- if(page==="history")loadHistory();
- if(page==="trades")loadTrades();
- if(page==="analytics")loadAnalytics();
+ if(page==="history")loadHistory();if(page==="trades")loadTrades();if(page==="analytics")loadAnalytics();
 }
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
-document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{
- radarFilter=b.dataset.filter;
- document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));
- renderRadar();
-}));
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{radarFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderRadar()}));
 
-/* LIVE FEED: Binance aggregate ticker stream sends ticker updates as trades occur. */
 function connectWebSocket(){
- if(ws && (ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING))return;
+ if(ws&&(ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING))return;
  try{
   ws=new WebSocket(BINANCE_WS);
-  ws.onopen=()=>{
-   setConnection(true,"Binance WebSocket connected");
-   if(restFallbackTimer){clearInterval(restFallbackTimer);restFallbackTimer=null;}
+  ws.onopen=()=>{setConnection(true,"Binance WebSocket connected");if(restFallbackTimer){clearInterval(restFallbackTimer);restFallbackTimer=null}};
+  ws.onmessage=e=>{
+   try{const data=JSON.parse(e.data);for(const t of(Array.isArray(data)?data:[data])){
+    if(!SYMBOLS.includes(t.s))continue;const old=marketData[t.s]||{};
+    marketData[t.s]={...old,symbol:t.s,lastPrice:t.c??old.lastPrice,priceChangePercent:t.P??old.priceChangePercent,highPrice:t.h??old.highPrice,lowPrice:t.l??old.lowPrice,quoteVolume:t.q??old.quoteVolume};
+   }renderLiveViews()}catch(err){console.error(err)}
   };
-  ws.onmessage=event=>{
-   try{
-    const payload=JSON.parse(event.data);
-    const items=Array.isArray(payload)?payload:[payload];
-    let changed=false;
-    for(const t of items){
-     if(!SYMBOLS.includes(t.s))continue;
-     const old=marketData[t.s]||{};
-     marketData[t.s]={...old,
-      symbol:t.s,lastPrice:t.c??old.lastPrice,priceChangePercent:t.P??old.priceChangePercent,
-      highPrice:t.h??old.highPrice,lowPrice:t.l??old.lowPrice,quoteVolume:t.q??old.quoteVolume,
-      closeTime:t.C??old.closeTime};
-     changed=true;
-    }
-    if(changed)renderLiveViews();
-   }catch(err){console.error("Ticker parse:",err);}
-  };
-  ws.onerror=()=>{setConnection(false,"WebSocket error; reconnecting");};
-  ws.onclose=()=>{
-   setConnection(false,"Connection closed; retrying");
-   if(!restFallbackTimer)restFallbackTimer=setInterval(loadMarketREST,15000);
-   clearTimeout(wsRetryTimer);wsRetryTimer=setTimeout(connectWebSocket,2500);
-  };
- }catch(e){
-  console.error("WebSocket:",e);
-  setConnection(false,"WebSocket unavailable; REST fallback");
-  if(!restFallbackTimer)restFallbackTimer=setInterval(loadMarketREST,15000);
-  clearTimeout(wsRetryTimer);wsRetryTimer=setTimeout(connectWebSocket,5000);
- }
-}
-function renderLiveViews(){
- const now=Date.now();
- if(now-lastMarketRender<180) return;
- lastMarketRender=now;
- renderMarket();renderDashboardMarkets();renderRadar();
- const btc=marketData.BTCUSDT;
- if(btc){
-  safeText("btcPrice","$"+shortMoney(btc.lastPrice));
-  const c=Number(btc.priceChangePercent||0);
-  safeText("btcChange",(c>=0?"+":"")+c.toFixed(2)+"% · 24H");
-  $("btcChange").className="sub "+(c>=0?"green":"red");
- }
+  ws.onerror=()=>setConnection(false,"WebSocket error");
+  ws.onclose=()=>{setConnection(false,"Reconnecting");if(!restFallbackTimer)restFallbackTimer=setInterval(loadMarketREST,15000);clearTimeout(wsRetryTimer);wsRetryTimer=setTimeout(connectWebSocket,3000)};
+ }catch(e){setConnection(false,"REST fallback");if(!restFallbackTimer)restFallbackTimer=setInterval(loadMarketREST,15000);wsRetryTimer=setTimeout(connectWebSocket,5000)}
 }
 async function loadMarketREST(){
- try{
-  const data=await binanceFetch("/fapi/v1/ticker/24hr");
-  data.filter(x=>SYMBOLS.includes(x.symbol)).forEach(x=>marketData[x.symbol]={...(marketData[x.symbol]||{}),...x});
-  renderLiveViews();
-  if(!ws||ws.readyState!==WebSocket.OPEN)setConnection(false,"REST fallback · reconnecting WebSocket");
- }catch(e){setConnection(false,"Binance feed unavailable");console.error(e);}
+ try{const d=await binanceFetch("/fapi/v1/ticker/24hr");d.filter(x=>SYMBOLS.includes(x.symbol)).forEach(x=>marketData[x.symbol]={...(marketData[x.symbol]||{}),...x});renderLiveViews();if(!ws||ws.readyState!==WebSocket.OPEN)setConnection(false,"REST fallback")}catch(e){setConnection(false,"Market feed unavailable")}
 }
-function changeHTML(value){
- const n=Number(value||0);return `<span class="${n>=0?"green":"red"}">${n>=0?"+":""}${n.toFixed(2)}%</span>`;
+function changeHTML(v){const n=Number(v||0);return `<span class="${n>=0?"green":"red"}">${n>=0?"+":""}${n.toFixed(2)}%</span>`}
+function marketRows(){return SYMBOLS.filter(s=>marketData[s]).map(s=>{const x=marketData[s];return `<tr><td><b>${s}</b></td><td>$${shortMoney(x.lastPrice)}</td><td>${changeHTML(x.priceChangePercent)}</td><td>$${shortMoney(x.highPrice)}</td><td>$${shortMoney(x.lowPrice)}</td><td>${Number(x.quoteVolume||0).toLocaleString("en-US",{maximumFractionDigits:0})}</td></tr>`}).join("")}
+function renderLiveViews(){
+ if(Date.now()-lastMarketRender<150)return;lastMarketRender=Date.now();
+ $("marketTable").innerHTML=marketRows()||'<tr><td colspan="6">Waiting for market data...</td></tr>';
+ $("dashboardMarkets").innerHTML=marketRows()||'<tr><td colspan="6">Waiting for market data...</td></tr>';
+ renderRadar();const b=marketData.BTCUSDT;if(b){safeText("btcPrice","$"+shortMoney(b.lastPrice));const c=Number(b.priceChangePercent||0);safeText("btcChange",(c>=0?"+":"")+c.toFixed(2)+"% · 24H");$("btcChange").className="sub "+(c>=0?"green":"red")}
 }
-function marketRows(compact=false){
- return SYMBOLS.filter(s=>marketData[s]).map(s=>{
-  const x=marketData[s];
-  return `<tr><td><b>${s}</b></td><td>$${shortMoney(x.lastPrice)}</td><td>${changeHTML(x.priceChangePercent)}</td>${compact?"":`<td>$${shortMoney(x.highPrice)}</td><td>$${shortMoney(x.lowPrice)}</td>`}<td>${Number(x.quoteVolume||0).toLocaleString("en-US",{maximumFractionDigits:0})}</td></tr>`;
- }).join("");
-}
-function renderMarket(){safeText("marketTable","");$("marketTable").innerHTML=marketRows()||'<tr><td colspan="6">Waiting for market data...</td></tr>';}
-function renderDashboardMarkets(){$("dashboardMarkets").innerHTML=marketRows()||'<tr><td colspan="6">Waiting for market data...</td></tr>';}
+function calculateEMA(v,p){if(v.length<p)return null;const k=2/(p+1);let e=v.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<v.length;i++)e=v[i]*k+e*(1-k);return e}
+function calculateRSI(v,p=14){if(v.length<=p)return 50;let g=0,l=0;for(let i=v.length-p;i<v.length;i++){const d=v[i]-v[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
+function calculateATR(c,p=14){if(c.length<p+1)return 0;let sum=0;for(let i=c.length-p;i<c.length;i++){const h=+c[i][2],lo=+c[i][3],prev=+c[i-1][4];sum+=Math.max(h-lo,Math.abs(h-prev),Math.abs(lo-prev))}return sum/p}
+async function getCandles(s,i,l=120){const d=await binanceFetch(`/fapi/v1/klines?symbol=${s}&interval=${i}&limit=${l}`);return d.slice(0,-1)}
 
-function calculateEMA(v,p){
- if(v.length<p)return null;const k=2/(p+1);let e=v.slice(0,p).reduce((a,b)=>a+b,0)/p;
- for(let i=p;i<v.length;i++)e=v[i]*k+e*(1-k);return e;
-}
-function calculateRSI(v,p=14){
- if(v.length<=p)return 50;let g=0,l=0;
- for(let i=v.length-p;i<v.length;i++){const d=v[i]-v[i-1];if(d>0)g+=d;else l-=d;}
- if(l===0)return 100;const rs=g/l;return 100-100/(1+rs);
-}
-function calculateATR(c,p=14){
- if(c.length<p+1)return 0;let sum=0;
- for(let i=c.length-p;i<c.length;i++){const h=+c[i][2],lo=+c[i][3],prev=+c[i-1][4];sum+=Math.max(h-lo,Math.abs(h-prev),Math.abs(lo-prev));}
- return sum/p;
-}
-async function getCandles(symbol,interval,limit=100){
- const d=await binanceFetch(`/fapi/v1/klines?symbol=${symbol}&interval=${interval}&limit=${limit}`);
- return d.slice(0,-1);
-}
-
-/* SUPABASE REST */
 async function supabaseRequest(path,options={}){
- const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{
-  apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",
-  Prefer:options.method==="POST"?"return=representation":"return=representation",...(options.headers||{})
- }});
- if(!r.ok)throw new Error(await r.text()||"Supabase request failed");
- if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null;
+ const r=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY,"Content-Type":"application/json",Prefer:"return=representation",...(options.headers||{})}});
+ if(!r.ok)throw Error(await r.text()||"Supabase request failed");if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null;
 }
-async function checkDatabase(){
- try{await supabaseRequest("signals?select=id&limit=1");dbConnected=true;safeText("dbStatus","CONNECTED");$("dbStatus").className="big green";}
- catch(e){dbConnected=false;safeText("dbStatus","OFFLINE");$("dbStatus").className="big red";console.error("Supabase:",e.message);}
-}
+async function checkDatabase(){try{await supabaseRequest("signals?select=id&limit=1");dbConnected=true;safeText("dbStatus","CONNECTED");$("dbStatus").className="big green"}catch(e){dbConnected=false;safeText("dbStatus","OFFLINE");$("dbStatus").className="big red";console.error("Supabase",e.message)}}
+
 async function saveSignal(d){
  try{
-  const rows=await supabaseRequest("signals",{method:"POST",body:JSON.stringify({
-   symbol:d.symbol,bot_name:d.bot_name,timeframe:d.timeframe,signal:d.signal,entry:d.entry,
-   stop_loss:d.sl,target_1:d.tp1,target_2:d.tp2,target_3:d.tp3,target_4:d.tp4,
-   rsi:d.rsi,signal_strength:d.strength??d.score,status:"ACTIVE"
-  })});
-  const row=Array.isArray(rows)?rows[0]:rows;
-  if(row)await createPaperTrade(row);
-  console.log("Signal saved",d.bot_name,d.symbol,d.signal,row?.id);
-  return row;
- }catch(e){console.error("Signal save failed:",e.message);return null;}
+  const rows=await supabaseRequest("signals",{method:"POST",body:JSON.stringify({symbol:d.symbol,bot_name:d.bot_name,timeframe:d.timeframe,signal:d.signal,entry:d.entry,stop_loss:d.sl,target_1:d.tp1,target_2:d.tp2,target_3:d.tp3,target_4:d.tp4,rsi:d.rsi,signal_strength:d.strength??d.score,status:"ACTIVE"})});
+  const row=Array.isArray(rows)?rows[0]:rows;if(row)await createPaperTrade(row);return row;
+ }catch(e){console.error("Signal save failed:",e.message);return null}
 }
-
-/* SIGNAL AUDIO */
-function playTradeAlgoSound(){
- if(!soundEnabled)return;
- try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();
- o.connect(g);g.connect(ctx.destination);o.frequency.value=850;g.gain.setValueAtTime(.13,ctx.currentTime);
- g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);o.start();o.stop(ctx.currentTime+.4);
- }catch(e){console.warn(e);}
-}
-function toggleSound(){
- soundEnabled=!soundEnabled;safeText("soundButton",soundEnabled?"SOUND ENABLED":"ENABLE SOUND");
- if(soundEnabled)playTradeAlgoSound();
-}
+function playTradeAlgoSound(){if(!soundEnabled)return;try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=850;g.gain.setValueAtTime(.13,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.4);o.start();o.stop(ctx.currentTime+.4)}catch(e){}}
+function toggleSound(){soundEnabled=!soundEnabled;safeText("soundButton",soundEnabled?"SOUND ENABLED":"ENABLE SOUND");if(soundEnabled)playTradeAlgoSound()}
 $("soundButton").addEventListener("click",toggleSound);
-function setBadge(id,s){
- const el=$(id);el.textContent=s;el.className="pill "+(s==="BUY"?"buy":s==="SELL"?"sell":"wait");
-}
-function renderBTCSignal(){
- const s=btcSignal;setBadge("btcSignalBadge",s.signal);
- safeText("btcEntry",s.entry?"$"+shortMoney(s.entry):"--");safeText("btcSL",s.sl?"$"+shortMoney(s.sl):"--");
- safeText("btcTP1",s.tp1?"$"+shortMoney(s.tp1):"--");safeText("btcTP2",s.tp2?"$"+shortMoney(s.tp2):"--");
- safeText("btcRSI",s.rsi!=null?s.rsi.toFixed(1):"--");safeText("btcUpdated",s.updated||"--");updateActiveSignals();
-}
-function renderTrendSignal(){
- const s=trendSignal;setBadge("trendSignalBadge",s.signal);safeText("trendSymbol",s.symbol||"--");
- safeText("trendEntry",s.entry?"$"+shortMoney(s.entry):"--");safeText("trendSL",s.sl?"$"+shortMoney(s.sl):"--");
- safeText("trendTP1",s.tp1?"$"+shortMoney(s.tp1):"--");safeText("trendTP2",s.tp2?"$"+shortMoney(s.tp2):"--");
- safeText("trendRSI",s.rsi!=null?s.rsi.toFixed(1):"--");updateActiveSignals();
-}
-function updateActiveSignals(){
- const all=[btcSignal,trendSignal,...Object.values(top10Results)];
- safeText("activeSignals",all.filter(x=>x.signal==="BUY"||x.signal==="SELL").length);
-}
-function signalTargets(signal,entry,risk,multipliers=[1,1.5,2,3]){
- if(signal==="WAIT"||!risk)return {sl:null,tp1:null,tp2:null,tp3:null,tp4:null};
- const dir=signal==="BUY"?1:-1;
- return {sl:entry-dir*risk,tp1:entry+dir*risk*multipliers[0],tp2:entry+dir*risk*multipliers[1],tp3:entry+dir*risk*multipliers[2],tp4:entry+dir*risk*multipliers[3]};
-}
+function setBadge(id,s){const e=$(id);e.textContent=s;e.className="pill "+(s==="BUY"?"buy":s==="SELL"?"sell":"wait")}
+function signalTargets(signal,entry,risk,m=[1,1.5,2,3]){if(signal==="WAIT"||!risk)return{sl:null,tp1:null,tp2:null,tp3:null,tp4:null};const d=signal==="BUY"?1:-1;return{sl:entry-d*risk,tp1:entry+d*risk*m[0],tp2:entry+d*risk*m[1],tp3:entry+d*risk*m[2],tp4:entry+d*risk*m[3]}}
+function renderBTCSignal(){const s=btcSignal;setBadge("btcSignalBadge",s.signal);safeText("btcEntry",s.entry?"$"+shortMoney(s.entry):"--");safeText("btcSL",s.sl?"$"+shortMoney(s.sl):"--");safeText("btcTP1",s.tp1?"$"+shortMoney(s.tp1):"--");safeText("btcTP2",s.tp2?"$"+shortMoney(s.tp2):"--");safeText("btcRSI",s.rsi!=null?s.rsi.toFixed(1):"--");safeText("btcUpdated",s.updated||"--");updateActiveSignals()}
+function renderTrendSignal(){const s=trendSignal;setBadge("trendSignalBadge",s.signal);safeText("trendSymbol",s.symbol||"--");safeText("trendEntry",s.entry?"$"+shortMoney(s.entry):"--");safeText("trendSL",s.sl?"$"+shortMoney(s.sl):"--");safeText("trendTP1",s.tp1?"$"+shortMoney(s.tp1):"--");safeText("trendTP2",s.tp2?"$"+shortMoney(s.tp2):"--");safeText("trendRSI",s.rsi!=null?s.rsi.toFixed(1):"--");updateActiveSignals()}
+function updateActiveSignals(){safeText("activeSignals",[btcSignal,trendSignal,fibSignal,...Object.values(top10Results)].filter(x=>x.signal==="BUY"||x.signal==="SELL").length)}
 
 /* BTC MOMENTUM */
 async function runBTCMomentum(){
@@ -388,195 +208,208 @@ async function runBTCMomentum(){
  try{
   const [f5,f15]=await Promise.all([getCandles("BTCUSDT","5m"),getCandles("BTCUSDT","15m")]);
   const c5=f5.map(x=>+x[4]),c15=f15.map(x=>+x[4]),e95=calculateEMA(c5,9),e215=calculateEMA(c5,21),e915=calculateEMA(c15,9),e2115=calculateEMA(c15,21);
-  const rsi=calculateRSI(c5),atr=calculateATR(f5),last=f5[f5.length-1],entry=+last[4];
-  const vols=f5.slice(-21,-1).map(x=>+x[5]),avg=vols.reduce((a,b)=>a+b,0)/Math.max(vols.length,1),volumeOK=+last[5]>avg;
-  let signal="WAIT";
-  if(e95>e215&&e915>e2115&&entry>e95&&rsi>=52&&rsi<=70&&volumeOK)signal="BUY";
-  if(e95<e215&&e915<e2115&&entry<e95&&rsi>=30&&rsi<=48&&volumeOK)signal="SELL";
-  const targets=signalTargets(signal,entry,atr*1.5,[1.5,2,2.5,3]);
-  btcSignal={signal,entry,...targets,rsi,strength:signal==="WAIT"?0:75,timeframe:"5M + 15M",updated:timeNow()};
-  renderBTCSignal();lastBTCScan=Date.now();safeText("btcScanTime","Last scan: "+timeNow());
-  safeText("btcEngineStatus","ACTIVE");$("btcEngineStatus").className="pill buy";
-  if(signal!=="WAIT"&&signal!==previousBTCSignal){playTradeAlgoSound();await saveSignal({symbol:"BTCUSDT",bot_name:"BTC Momentum",...btcSignal});}
-  previousBTCSignal=signal;
- }catch(e){console.error("BTC engine:",e);safeText("btcEngineStatus","RETRYING");$("btcEngineStatus").className="pill wait";}
- finally{btcScanBusy=false;}
+  const rsi=calculateRSI(c5),atr=calculateATR(f5),last=f5.at(-1),entry=+last[4],vols=f5.slice(-21,-1).map(x=>+x[5]),avg=vols.reduce((a,b)=>a+b,0)/Math.max(vols.length,1),volumeOK=+last[5]>avg;
+  let signal="WAIT";if(e95>e215&&e915>e2115&&entry>e95&&rsi>=52&&rsi<=70&&volumeOK)signal="BUY";if(e95<e215&&e915<e2115&&entry<e95&&rsi>=30&&rsi<=48&&volumeOK)signal="SELL";
+  btcSignal={signal,entry,...signalTargets(signal,entry,atr*1.5,[1.5,2,2.5,3]),rsi,strength:75,timeframe:"5M + 15M",updated:timeNow()};
+  renderBTCSignal();lastBTCScan=Date.now();safeText("btcScanTime","Last scan: "+timeNow());safeText("btcEngineStatus","ACTIVE");
+  if(signal!=="WAIT"&&signal!==previousBTCSignal){playTradeAlgoSound();await saveSignal({symbol:"BTCUSDT",bot_name:"BTC Momentum",...btcSignal})}previousBTCSignal=signal;
+ }catch(e){console.error("BTC engine",e);safeText("btcEngineStatus","RETRYING")}finally{btcScanBusy=false}
 }
 
 /* CRYPTO TREND */
 async function analyseTrendCoin(symbol){
  const [h1,h4]=await Promise.all([getCandles(symbol,"1h"),getCandles(symbol,"4h")]);
- const c1=h1.map(x=>+x[4]),c4=h4.map(x=>+x[4]),e201=calculateEMA(c1,20),e501=calculateEMA(c1,50),e204=calculateEMA(c4,20),e504=calculateEMA(c4,50);
- const rsi=calculateRSI(c1),atr=calculateATR(h1),entry=c1[c1.length-1];let signal="WAIT";
- if(e201>e501&&e204>e504&&rsi>=50&&rsi<=68)signal="BUY";
- if(e201<e501&&e204<e504&&rsi>=32&&rsi<=50)signal="SELL";
- return {symbol,signal,entry,...signalTargets(signal,entry,atr*1.5,[1.5,2,2.5,3]),rsi,strength:signal==="WAIT"?0:70,timeframe:"1H + 4H",updated:timeNow()};
+ const c1=h1.map(x=>+x[4]),c4=h4.map(x=>+x[4]),e201=calculateEMA(c1,20),e501=calculateEMA(c1,50),e204=calculateEMA(c4,20),e504=calculateEMA(c4,50),rsi=calculateRSI(c1),atr=calculateATR(h1),entry=c1.at(-1);
+ let signal="WAIT";if(e201>e501&&e204>e504&&rsi>=50&&rsi<=68)signal="BUY";if(e201<e501&&e204<e504&&rsi>=32&&rsi<=50)signal="SELL";
+ return{symbol,signal,entry,...signalTargets(signal,entry,atr*1.5,[1.5,2,2.5,3]),rsi,strength:70,timeframe:"1H + 4H",updated:timeNow()}
 }
 async function runCryptoTrend(){
  if(trendScanBusy)return;trendScanBusy=true;
  try{
-  const results=await Promise.all([analyseTrendCoin("BTCUSDT"),analyseTrendCoin("ETHUSDT")]);
-  const active=results.filter(x=>x.signal!=="WAIT");let chosen={signal:"WAIT"};
+  const results=await Promise.all([analyseTrendCoin("BTCUSDT"),analyseTrendCoin("ETHUSDT")]),active=results.filter(x=>x.signal!=="WAIT");let chosen={signal:"WAIT"};
   if(active.length===1)chosen=active[0];else if(active.length===2&&active[0].signal===active[1].signal)chosen=active[0];
-  trendSignal=chosen;renderTrendSignal();lastTrendScan=Date.now();safeText("trendScanTime","Last scan: "+timeNow());
-  safeText("trendEngineStatus","ACTIVE");$("trendEngineStatus").className="pill buy";
-  if(chosen.signal!=="WAIT"&&chosen.signal!==previousTrendSignal){playTradeAlgoSound();await saveSignal({bot_name:"Crypto Trend",...chosen});}
-  previousTrendSignal=chosen.signal;
- }catch(e){console.error("Trend engine:",e);safeText("trendEngineStatus","RETRYING");$("trendEngineStatus").className="pill wait";}
- finally{trendScanBusy=false;}
+  trendSignal=chosen;renderTrendSignal();lastTrendScan=Date.now();safeText("trendScanTime","Last scan: "+timeNow());safeText("trendEngineStatus","ACTIVE");
+  if(chosen.signal!=="WAIT"&&chosen.signal!==previousTrendSignal){playTradeAlgoSound();await saveSignal({bot_name:"Crypto Trend",...chosen})}previousTrendSignal=chosen.signal;
+ }catch(e){console.error("Trend engine",e);safeText("trendEngineStatus","RETRYING")}finally{trendScanBusy=false}
 }
 
 /* TOP 10 SCANNER */
 async function scanOneCoin(symbol){
  try{
-  const [f5,f15]=await Promise.all([getCandles(symbol,"5m"),getCandles(symbol,"15m")]);
-  if(f5.length<30||f15.length<30)throw new Error("Not enough candles");
-  const c5=f5.map(x=>+x[4]),c15=f15.map(x=>+x[4]),e95=calculateEMA(c5,9),e215=calculateEMA(c5,21),e915=calculateEMA(c15,9),e2115=calculateEMA(c15,21);
-  const rsi=calculateRSI(c5),atr=calculateATR(f5),last=f5[f5.length-1],entry=+last[4];
-  const volumes=f5.slice(-21,-1).map(x=>+x[5]),avg=volumes.reduce((a,b)=>a+b,0)/Math.max(volumes.length,1),volumeOK=+last[5]>avg;
-  const bull=e95>e215&&entry>e95&&e915>e2115,bear=e95<e215&&entry<e95&&e915<e2115;
-  let signal="WAIT",score=bull||bear?50:25;
-  if(bull&&rsi>=52&&rsi<=70&&volumeOK){signal="BUY";score=85;}
-  else if(bear&&rsi>=30&&rsi<=48&&volumeOK){signal="SELL";score=85;}
-  return {symbol,signal,entry,...signalTargets(signal,entry,atr*1.5,[1,1.5,2,3]),rsi,score,updated:timeNow()};
- }catch(e){console.error("Scanner",symbol,e);return {symbol,signal:"ERROR",updated:timeNow()};}
+  const [f5,f15]=await Promise.all([getCandles(symbol,"5m"),getCandles(symbol,"15m")]);if(f5.length<30||f15.length<30)throw Error("Not enough candles");
+  const c5=f5.map(x=>+x[4]),c15=f15.map(x=>+x[4]),e95=calculateEMA(c5,9),e215=calculateEMA(c5,21),e915=calculateEMA(c15,9),e2115=calculateEMA(c15,21),rsi=calculateRSI(c5),atr=calculateATR(f5),last=f5.at(-1),entry=+last[4];
+  const volumes=f5.slice(-21,-1).map(x=>+x[5]),avg=volumes.reduce((a,b)=>a+b,0)/Math.max(volumes.length,1),volumeOK=+last[5]>avg,bull=e95>e215&&entry>e95&&e915>e2115,bear=e95<e215&&entry<e95&&e915<e2115;
+  let signal="WAIT",score=25;if(bull&&rsi>=52&&rsi<=70&&volumeOK){signal="BUY";score=85}else if(bear&&rsi>=30&&rsi<=48&&volumeOK){signal="SELL";score=85}
+  return{symbol,signal,entry,...signalTargets(signal,entry,atr*1.5,[1,1.5,2,3]),rsi,score,updated:timeNow()}
+ }catch(e){console.error("Scanner",symbol,e);return{symbol,signal:"ERROR",updated:timeNow()}}
 }
 async function runTop10Scanner(){
  if(top10ScanBusy)return;top10ScanBusy=true;
  try{
   const results=await Promise.all(SYMBOLS.map(scanOneCoin));
-  for(const r of results){
-   top10Results[r.symbol]=r;
-   if((r.signal==="BUY"||r.signal==="SELL")&&previousTop10Signals[r.symbol]!==r.signal){
-    const saved=await saveSignal({symbol:r.symbol,bot_name:"Top 10 Scanner",timeframe:"5M + 15M",signal:r.signal,entry:r.entry,sl:r.sl,tp1:r.tp1,tp2:r.tp2,tp3:r.tp3,tp4:r.tp4,rsi:r.rsi,strength:r.score});
-    if(saved)previousTop10Signals[r.symbol]=r.signal;
-   }
-   if(r.signal==="WAIT"||r.signal==="ERROR")previousTop10Signals[r.symbol]=r.signal;
-  }
-  renderRadar();updateActiveSignals();
- }catch(e){console.error("Top10 scanner:",e);}
- finally{top10ScanBusy=false;}
+  for(const r of results){top10Results[r.symbol]=r;if(["BUY","SELL"].includes(r.signal)&&previousTop10Signals[r.symbol]!==r.signal){
+   const saved=await saveSignal({symbol:r.symbol,bot_name:"Top 10 Scanner",timeframe:"5M + 15M",...r,strength:r.score});if(saved)previousTop10Signals[r.symbol]=r.signal
+  }if(r.signal==="WAIT"||r.signal==="ERROR")previousTop10Signals[r.symbol]=r.signal}
+  renderRadar();updateActiveSignals()
+ }catch(e){console.error("Top10",e)}finally{top10ScanBusy=false}
 }
 function renderRadar(){
  const rows=SYMBOLS.filter(s=>radarFilter==="ALL"||(top10Results[s]&&top10Results[s].signal===radarFilter)).map(s=>{
-  const x=top10Results[s],m=marketData[s],price=m?"$"+shortMoney(m.lastPrice):"--";
-  if(!x)return `<tr><td><b>${s}</b></td><td>${price}</td><td><span class="pill wait">SCANNING</span></td><td colspan="9">Waiting for analysis...</td></tr>`;
-  if(x.signal==="ERROR")return `<tr><td><b>${s}</b></td><td>${price}</td><td><span class="pill wait">ERROR</span></td><td colspan="9">Scan failed; will retry</td></tr>`;
-  const fmt=v=>v==null?"--":"$"+shortMoney(v),cls=x.signal==="BUY"?"buy":x.signal==="SELL"?"sell":"wait";
-  return `<tr><td><b>${s}</b></td><td>${price}</td><td><span class="pill ${cls}">${x.signal}</span></td><td>${fmt(x.signal==="WAIT"?null:x.entry)}</td><td>${fmt(x.sl)}</td><td>${fmt(x.tp1)}</td><td>${fmt(x.tp2)}</td><td>${fmt(x.tp3)}</td><td>${fmt(x.tp4)}</td><td>${x.rsi?.toFixed(1)??"--"}</td><td>${x.score??0}/100</td><td>${x.updated}</td></tr>`;
- }).join("");
- $("radarTable").innerHTML=rows||'<tr><td colspan="12">No matching signals.</td></tr>';
+  const x=top10Results[s],m=marketData[s],price=m?"$"+shortMoney(m.lastPrice):"--";if(!x)return`<tr><td>${s}</td><td>${price}</td><td>SCANNING</td><td colspan="9">Waiting...</td></tr>`;
+  if(x.signal==="ERROR")return`<tr><td>${s}</td><td>${price}</td><td>ERROR</td><td colspan="9">Retrying</td></tr>`;
+  const f=v=>v==null?"--":"$"+shortMoney(v),cl=x.signal==="BUY"?"buy":x.signal==="SELL"?"sell":"wait";
+  return`<tr><td><b>${s}</b></td><td>${price}</td><td><span class="pill ${cl}">${x.signal}</span></td><td>${f(x.signal==="WAIT"?null:x.entry)}</td><td>${f(x.sl)}</td><td>${f(x.tp1)}</td><td>${f(x.tp2)}</td><td>${f(x.tp3)}</td><td>${f(x.tp4)}</td><td>${x.rsi?.toFixed(1)??"--"}</td><td>${x.score??0}/100</td><td>${x.updated}</td></tr>`
+ }).join("");$("radarTable").innerHTML=rows||'<tr><td colspan="12">No matching signals.</td></tr>'
 }
 
-/* PAPER TRADES: requires the columns already added to public.trades. */
+/* FIBONACCI SWING FLIP: confirmed pivots on completed 5m candles. */
+const FIB_LEFT=10,FIB_RIGHT=5,FIB_RATIO=.382;
+function findConfirmedPivots(candles){
+ const pivots=[];
+ for(let i=FIB_LEFT;i<candles.length-FIB_RIGHT;i++){
+  const high=+candles[i][2],low=+candles[i][3];let isHigh=true,isLow=true;
+  for(let j=i-FIB_LEFT;j<=i+FIB_RIGHT;j++){if(j===i)continue;if(+candles[j][2]>=high)isHigh=false;if(+candles[j][3]<=low)isLow=false}
+  if(isHigh)pivots.push({type:"H",price:high,index:i});
+  if(isLow)pivots.push({type:"L",price:low,index:i});
+ }
+ return pivots;
+}
+function getSwingLeg(pivots){
+ if(pivots.length<2)return null;
+ const last=pivots.at(-1),prev=pivots.at(-2);
+ if(last.type===prev.type)return null;
+ if(prev.type==="L"&&last.type==="H")return{direction:"BULL",low:prev.price,high:last.price,endIndex:last.index};
+ if(prev.type==="H"&&last.type==="L")return{direction:"BEAR",high:prev.price,low:last.price,endIndex:last.index};
+ return null;
+}
+async function runFibonacciSwingFlip(){
+ if(fibScanBusy)return;fibScanBusy=true;
+ try{
+  const candles=await getCandles("BTCUSDT","5m",180);if(candles.length<50)throw Error("Not enough candles");
+  const pivots=findConfirmedPivots(candles),leg=getSwingLeg(pivots);if(!leg)throw Error("Waiting for confirmed swing points");
+  const level=leg.direction==="BULL"?leg.high-FIB_RATIO*(leg.high-leg.low):leg.low+FIB_RATIO*(leg.high-leg.low);
+  const prev=+candles.at(-2)[4],close=+candles.at(-1)[4],atr=calculateATR(candles,14),risk=atr*1.5;
+  let signal="WAIT";
+  if(leg.endIndex<candles.length-FIB_RIGHT&&leg.direction==="BULL"&&prev<=level&&close>level)signal="BUY";
+  if(leg.endIndex<candles.length-FIB_RIGHT&&leg.direction==="BEAR"&&prev>=level&&close<level)signal="SELL";
+  const targets=signalTargets(signal,close,risk,[1,2,3,3]);
+  fibSignal={signal,entry:close,...targets,level,rsi:calculateRSI(candles.map(x=>+x[4])),updated:timeNow(),timeframe:"5M"};
+  setBadge("fibSignalBadge",signal);safeText("fibEntry",signal==="WAIT"?"--":"$"+shortMoney(close));safeText("fibSL",signal==="WAIT"?"--":"$"+shortMoney(targets.sl));
+  safeText("fibLevel","$"+shortMoney(level));safeText("fibTP1",signal==="WAIT"?"--":"$"+shortMoney(targets.tp1));safeText("fibTP2",signal==="WAIT"?"--":"$"+shortMoney(targets.tp2));safeText("fibTP3",signal==="WAIT"?"--":"$"+shortMoney(targets.tp3));
+  safeText("fibEngineStatus","ACTIVE");safeText("fibScanTime","Last scan: "+timeNow());updateActiveSignals();
+  const candleTime=String(candles.at(-1)[0]),key=signal+"_"+candleTime;
+  if(signal!=="WAIT"&&key!==previousFibKey){previousFibKey=key;playTradeAlgoSound();await saveSignal({symbol:"BTCUSDT",bot_name:"Fibonacci Swing Flip",timeframe:"5M",...fibSignal,strength:75})}
+ }catch(e){safeText("fibEngineStatus","WAITING");if(e.message!=="Waiting for confirmed swing points")console.error("Fibonacci engine:",e.message)}
+ finally{fibScanBusy=false}
+}
+
+/* PAPER TRADE CREATION */
 async function createPaperTrade(row){
  try{
   if(!row?.id||!["BUY","SELL"].includes(row.signal))return;
   const entry=Number(row.entry),sl=Number(row.stop_loss),tp1=Number(row.target_1),tp2=Number(row.target_2),tp3=Number(row.target_3),tp4=Number(row.target_4);
-  if(![entry,sl,tp1,tp2,tp3,tp4].every(Number.isFinite)||![entry,sl,tp1,tp2,tp3,tp4].every(x=>x>0))return;
-  const quantity=50/entry;
+  if(![entry,sl,tp1,tp2,tp3,tp4].every(x=>Number.isFinite(x)&&x>0))return;
+  const qty=50/entry;
   await supabaseRequest("trades",{method:"POST",body:JSON.stringify({
    signal_id:row.id,symbol:row.symbol,side:row.signal,entry_price:entry,stop_loss:sl,
    target_1:tp1,target_2:tp2,target_3:tp3,target_4:tp4,current_price:entry,
-   quantity,profit_loss:0,highest_target_hit:0,status:"OPEN"
+   quantity:qty,initial_quantity:qty,remaining_quantity:qty,realized_pnl:0,pnl_percent:0,margin_used:50,
+   profit_loss:0,highest_target_hit:0,status:"OPEN"
   })});
   console.log("Paper trade created",row.symbol);
-  if($("trades").classList.contains("active"))loadTrades();
- }catch(e){console.error("Paper trade creation:",e.message);}
+  if($("trades").classList.contains("active"))loadTrades()
+ }catch(e){console.error("Paper trade creation:",e.message)}
 }
-function calcTradePnl(t,price){
- const entry=Number(t.entry_price),qty=Number(t.quantity),dir=t.side==="BUY"?1:-1;
- return (Number(price)-entry)*qty*dir;
-}
+function tradeDirection(t){return t.side==="BUY"?1:-1}
+function tradePnl(t,qty,price){return(Number(price)-Number(t.entry_price))*Number(qty)*tradeDirection(t)}
+function targetReached(t,price,target){return t.side==="BUY"?price>=target:price<=target}
+function stopReached(t,price){return t.side==="BUY"?price<=Number(t.stop_loss):price>=Number(t.stop_loss)}
+function isFibTrade(t){return Math.abs(Number(t.target_3)-Number(t.target_4))<Math.max(.00000001,Math.abs(Number(t.target_3))*.0000001)}
 async function updateOpenTrades(){
  if(tradeUpdateBusy||!dbConnected)return;tradeUpdateBusy=true;
  try{
-  const rows=await supabaseRequest("trades?select=id,symbol,side,entry_price,quantity,status,stop_loss,target_1,target_2,target_3,target_4,highest_target_hit&status=eq.OPEN&limit=100");
+  const rows=await supabaseRequest("trades?select=id,symbol,side,entry_price,quantity,status,stop_loss,target_1,target_2,target_3,target_4,highest_target_hit,initial_quantity,remaining_quantity,realized_pnl,margin_used&status=eq.OPEN&limit=100");
   for(const t of rows||[]){
-   const m=marketData[t.symbol];if(!m)continue;
-   const price=Number(m.lastPrice);if(!Number.isFinite(price)||price<=0)continue;
-   const pnl=calcTradePnl(t,price),buy=t.side==="BUY";
-   let reason=null,hit=Number(t.highest_target_hit||0);
-   const sl=Number(t.stop_loss),targets=[t.target_1,t.target_2,t.target_3,t.target_4].map(Number);
-   if((buy&&price<=sl)||(!buy&&price>=sl))reason="STOP LOSS";
-   else{
-    for(let i=0;i<targets.length;i++){
-     if(targets[i]>0&&((buy&&price>=targets[i])||(!buy&&price<=targets[i])))hit=Math.max(hit,i+1);
+   const price=Number(marketData[t.symbol]?.lastPrice);if(!Number.isFinite(price)||price<=0)continue;
+   const initial=Number(t.initial_quantity||t.quantity),remaining=Number(t.remaining_quantity??t.quantity),margin=Number(t.margin_used||50);
+   let qtyLeft=remaining,realized=Number(t.realized_pnl||0),hit=Number(t.highest_target_hit||0),status="OPEN",reason=null,exitPrice=null;
+   const fib=isFibTrade(t),targets=fib?[Number(t.target_1),Number(t.target_2),Number(t.target_3)]:[Number(t.target_1),Number(t.target_2),Number(t.target_3),Number(t.target_4)];
+   if(stopReached(t,price)){
+    realized+=tradePnl(t,qtyLeft,Number(t.stop_loss));qtyLeft=0;status="STOPPED";reason="STOP LOSS";exitPrice=Number(t.stop_loss);
+   }else{
+    for(let i=hit;i<targets.length;i++){
+     const target=targets[i];if(!(target>0)||!targetReached(t,price,target))break;
+     let closeQty;
+     if(fib){closeQty=i===2?qtyLeft:Math.min(qtyLeft,initial*.33)}
+     else{closeQty=i===3?qtyLeft:Math.min(qtyLeft,initial*.25)}
+     if(closeQty<=0)break;
+     realized+=tradePnl(t,closeQty,target);qtyLeft=Math.max(0,qtyLeft-closeQty);hit=i+1;
+     if(qtyLeft<initial*.0000001)qtyLeft=0;
+     if(qtyLeft===0){status="CLOSED";reason="TARGET "+(i+1);exitPrice=target;break}
     }
-    if(hit>=4)reason="TARGET 4";
    }
-   const patch={current_price:price,profit_loss:pnl,highest_target_hit:hit,last_checked_at:new Date().toISOString()};
-   if(reason){patch.status=reason==="STOP LOSS"?"STOPPED":"CLOSED";patch.exit_price=price;patch.exit_reason=reason;patch.closed_at=new Date().toISOString();}
+   const totalPnl=realized+tradePnl(t,qtyLeft,price),pnlPercent=margin?totalPnl/margin*100:0;
+   const patch={current_price:price,initial_quantity:initial,remaining_quantity:qtyLeft,realized_pnl:realized,pnl_percent:pnlPercent,margin_used:margin,profit_loss:totalPnl,highest_target_hit:hit,last_checked_at:new Date().toISOString()};
+   if(status!=="OPEN"){patch.status=status;patch.exit_price=exitPrice;patch.exit_reason=reason;patch.closed_at=new Date().toISOString()}
    await supabaseRequest("trades?id=eq."+t.id,{method:"PATCH",headers:{"Prefer":"return=minimal"},body:JSON.stringify(patch)});
   }
   if($("trades").classList.contains("active"))await loadTrades();
- }catch(e){console.error("Trade monitor:",e.message);}
- finally{tradeUpdateBusy=false;}
+ }catch(e){console.error("Trade monitor:",e.message)}
+ finally{tradeUpdateBusy=false}
 }
 
 /* BOT DIRECTORY */
 function renderBots(){
  const bots=[
-  ["BTC Momentum","BTCUSDT","5M / 15M","EMA + RSI + volume confirmation","ACTIVE"],
-  ["Crypto Trend","BTC / ETH","1H / 4H","Multi-timeframe EMA trend and RSI","ACTIVE"],
-  ["Top 10 Scanner","10 USDT pairs","5M / 15M","Multi-coin momentum scanner with four targets","ACTIVE"],
-  ["Dip Scalper","Top Coins","5M","Pullback strategy","PLANNED"],
-  ["Swing Trader","Top Coins","4H / 1D","Higher-timeframe swing strategy","PLANNED"],
-  ["Breakout Hunter","Top Coins","15M / 1H","Range breakout strategy","PLANNED"],
-  ["Smart Reversal","Top Coins","15M / 1H","Trend reversal strategy","PLANNED"]
- ];
- $("botsList").innerHTML=bots.map(b=>`<div class="bot-card"><div class="row"><h3>${b[0]}</h3><span class="pill ${b[4]==="ACTIVE"?"buy":"wait"}">${b[4]}</span></div><p>${b[1]} · ${b[2]}</p><p>${b[3]}</p></div>`).join("");
+ ["BTC Momentum","BTCUSDT","5M / 15M","EMA + RSI + volume confirmation","ACTIVE"],
+ ["Crypto Trend","BTC / ETH","1H / 4H","Multi-timeframe EMA trend and RSI","ACTIVE"],
+ ["Top 10 Scanner","10 USDT pairs","5M / 15M","Multi-coin momentum scanner","ACTIVE"],
+ ["Fibonacci Swing Flip","BTCUSDT","5M","Confirmed swing pivots · 38.2% flip · ATR exits","ACTIVE"],
+ ["Dip Scalper","Top Coins","5M","Pullback strategy","PLANNED"],
+ ["Swing Trader","Top Coins","4H / 1D","Higher-timeframe swing strategy","PLANNED"],
+ ["Breakout Hunter","Top Coins","15M / 1H","Range breakout strategy","PLANNED"],
+ ["Smart Reversal","Top Coins","15M / 1H","Trend reversal strategy","PLANNED"]];
+ $("botsList").innerHTML=bots.map(b=>`<div class="bot-card"><div class="row"><h3>${b[0]}</h3><span class="pill ${b[4]==="ACTIVE"?"buy":"wait"}">${b[4]}</span></div><p>${b[1]} · ${b[2]}</p><p>${b[3]}</p></div>`).join("")
 }
 
 /* DATABASE VIEWS */
 async function loadHistory(){
- try{
-  const rows=await supabaseRequest("signals?select=id,symbol,bot_name,signal,entry,stop_loss,status,created_at&order=created_at.desc&limit=100");
-  $("historyTable").innerHTML=rows?.length?rows.map(x=>`<tr><td>${x.created_at?new Date(x.created_at).toLocaleString():"--"}</td><td>${x.bot_name}</td><td>${x.symbol}</td><td><span class="pill ${x.signal==="BUY"?"buy":x.signal==="SELL"?"sell":"wait"}">${x.signal}</span></td><td>${x.entry?"$"+shortMoney(x.entry):"--"}</td><td>${x.stop_loss?"$"+shortMoney(x.stop_loss):"--"}</td><td>${x.status||"--"}</td></tr>`).join(""):'<tr><td colspan="7">No saved signals yet.</td></tr>';
- }catch(e){$("historyTable").innerHTML='<tr><td colspan="7">Could not load history. Check Supabase SELECT policy.</td></tr>';console.error(e);}
+ try{const rows=await supabaseRequest("signals?select=id,symbol,bot_name,signal,entry,stop_loss,status,created_at&order=created_at.desc&limit=100");
+ $("historyTable").innerHTML=rows?.length?rows.map(x=>`<tr><td>${x.created_at?new Date(x.created_at).toLocaleString():"--"}</td><td>${x.bot_name}</td><td>${x.symbol}</td><td><span class="pill ${x.signal==="BUY"?"buy":x.signal==="SELL"?"sell":"wait"}">${x.signal}</span></td><td>$${shortMoney(x.entry)}</td><td>$${shortMoney(x.stop_loss)}</td><td>${x.status||"--"}</td></tr>`).join(""):'<tr><td colspan="7">No saved signals yet.</td></tr>'
+ }catch(e){$("historyTable").innerHTML='<tr><td colspan="7">Could not load history. Check Supabase SELECT policy.</td></tr>';console.error(e)}
 }
 async function loadTrades(){
  try{
-  tradesCache=await supabaseRequest("trades?select=id,symbol,side,entry_price,exit_price,current_price,quantity,profit_loss,status,opened_at,exit_reason&order=opened_at.desc&limit=200")||[];
-  const rows=tradesCache;
-  $("tradesTable").innerHTML=rows.length?rows.map(t=>`<tr><td>${t.symbol}</td><td class="${t.side==="BUY"?"green":"red"}">${t.side}</td><td>$${shortMoney(t.entry_price)}</td><td>$${shortMoney(t.current_price??t.exit_price??t.entry_price)}</td><td>${Number(t.quantity||0).toFixed(5)}</td><td class="${Number(t.profit_loss)>=0?"green":"red"}">${money(t.profit_loss)}</td><td>${t.status}</td><td>${t.exit_reason||"--"}</td><td>${t.opened_at?new Date(t.opened_at).toLocaleString():"--"}</td></tr>`).join(""):'<tr><td colspan="9">No paper trades yet.</td></tr>';
-  renderTradeStats(rows);
- }catch(e){$("tradesTable").innerHTML='<tr><td colspan="9">Could not load trades. Check Supabase policies and columns.</td></tr>';console.error(e);}
+  tradesCache=await supabaseRequest("trades?select=id,symbol,side,entry_price,exit_price,current_price,quantity,initial_quantity,remaining_quantity,profit_loss,pnl_percent,realized_pnl,highest_target_hit,status,opened_at,exit_reason&order=opened_at.desc&limit=200")||[];
+  $("tradesTable").innerHTML=tradesCache.length?tradesCache.map(t=>{
+   const initial=Number(t.initial_quantity||t.quantity||0),remaining=Number(t.remaining_quantity??(t.status==="OPEN"?t.quantity:0)),hit=Number(t.highest_target_hit||0);
+   const targetStatus=hit>0?"TP"+hit+" HIT":"WAITING";
+   return`<tr><td>${t.symbol}</td><td class="${t.side==="BUY"?"green":"red"}">${t.side}</td><td>$${shortMoney(t.entry_price)}</td><td>$${shortMoney(t.current_price??t.exit_price??t.entry_price)}</td><td>${initial.toFixed(6)}</td><td>${remaining.toFixed(6)}</td><td class="${Number(t.profit_loss)>=0?"green":"red"}">${money(t.profit_loss)}</td><td class="${Number(t.pnl_percent)>=0?"green":"red"}">${Number(t.pnl_percent||0).toFixed(2)}%</td><td>${targetStatus}</td><td>${t.status}</td><td>${t.exit_reason||"--"}</td><td>${t.opened_at?new Date(t.opened_at).toLocaleString():"--"}</td></tr>`
+  }).join(""):'<tr><td colspan="12">No paper trades yet.</td></tr>';
+  renderTradeStats(tradesCache)
+ }catch(e){$("tradesTable").innerHTML='<tr><td colspan="12">Could not load trades. Check Supabase policies and columns.</td></tr>';console.error("Load trades:",e)}
 }
 function renderTradeStats(rows){
  const open=rows.filter(x=>x.status==="OPEN"),closed=rows.filter(x=>x.status!=="OPEN");
  const realized=closed.reduce((a,x)=>a+Number(x.profit_loss||0),0),unrealized=open.reduce((a,x)=>a+Number(x.profit_loss||0),0);
- safeText("openTradeCount",open.length);safeText("closedTradeCount",closed.length);safeText("realizedPnl",money(realized));safeText("unrealizedPnl",money(unrealized));
+ safeText("openTradeCount",open.length);safeText("closedTradeCount",closed.length);safeText("realizedPnl",money(realized));safeText("unrealizedPnl",money(unrealized))
 }
 async function loadAnalytics(){
  try{
-  const rows=await supabaseRequest("trades?select=status,profit_loss&limit=1000")||[];
-  const closed=rows.filter(x=>x.status!=="OPEN"),wins=closed.filter(x=>Number(x.profit_loss)>0).length,losses=closed.filter(x=>Number(x.profit_loss)<0).length;
-  const pnl=closed.reduce((a,x)=>a+Number(x.profit_loss||0),0),total=rows.length;
-  safeText("aTotal",total);safeText("aWins",wins);safeText("aLosses",losses);safeText("aWinRate",(closed.length?wins/closed.length*100:0).toFixed(1)+"%");
-  safeText("aPnl",money(pnl));safeText("aOpen",rows.filter(x=>x.status==="OPEN").length);
- }catch(e){console.error("Analytics:",e);safeText("aTotal","Unavailable");}
+  const rows=await supabaseRequest("trades?select=status,profit_loss&limit=1000")||[],closed=rows.filter(x=>x.status!=="OPEN"),wins=closed.filter(x=>Number(x.profit_loss)>0).length,losses=closed.filter(x=>Number(x.profit_loss)<0).length,pnl=closed.reduce((a,x)=>a+Number(x.profit_loss||0),0);
+  safeText("aTotal",rows.length);safeText("aWins",wins);safeText("aLosses",losses);safeText("aWinRate",(closed.length?wins/closed.length*100:0).toFixed(1)+"%");safeText("aPnl",money(pnl));safeText("aOpen",rows.filter(x=>x.status==="OPEN").length)
+ }catch(e){console.error("Analytics",e);safeText("aTotal","Unavailable")}
 }
 
-/* TIMER + STARTUP */
-setInterval(()=>{
- if(!lastBTCScan){safeText("nextScan","--");return;}
- safeText("nextScan",Math.max(0,30-Math.floor((Date.now()-lastBTCScan)/1000))+" sec");
-},1000);
+/* STARTUP */
 async function startTradeAlgo(){
- renderBots();safeText("marketCount",SYMBOLS.length);
- await checkDatabase();
- await loadMarketREST();
- connectWebSocket();
- await Promise.allSettled([runBTCMomentum(),runCryptoTrend(),runTop10Scanner()]);
- setInterval(runBTCMomentum,30000);
- setInterval(runCryptoTrend,60000);
- setInterval(runTop10Scanner,60000);
- setInterval(updateOpenTrades,5000);
- setInterval(()=>{if(!ws||ws.readyState!==WebSocket.OPEN)loadMarketREST();},15000);
+ renderBots();await checkDatabase();await loadMarketREST();connectWebSocket();
+ await Promise.allSettled([runBTCMomentum(),runCryptoTrend(),runTop10Scanner(),runFibonacciSwingFlip()]);
+ setInterval(runBTCMomentum,30000);setInterval(runCryptoTrend,60000);setInterval(runTop10Scanner,60000);
+ setInterval(runFibonacciSwingFlip,30000);setInterval(updateOpenTrades,3000);
+ setInterval(()=>{if(!ws||ws.readyState!==WebSocket.OPEN)loadMarketREST()},15000);
 }
-window.addEventListener("online",connectWebSocket);
-window.addEventListener("offline",()=>setConnection(false,"Device offline"));
+window.addEventListener("online",connectWebSocket);window.addEventListener("offline",()=>setConnection(false,"Device offline"));
 startTradeAlgo();
 </script>
 </body>
