@@ -461,6 +461,33 @@ async function checkDatabase(){
     console.error("Supabase:",e.message);
   }
 }
+  function tradeAlgoLog(message){
+  let panel = document.getElementById("tradeAlgoDebug");
+
+  if(!panel){
+    panel = document.createElement("div");
+    panel.id = "tradeAlgoDebug";
+    panel.style.cssText = `
+      background:#111a15;
+      color:#00e676;
+      padding:12px;
+      margin:12px;
+      border:1px solid #00e676;
+      border-radius:10px;
+      font-size:12px;
+      white-space:pre-wrap;
+      word-break:break-word;
+    `;
+
+    document.body.appendChild(panel);
+  }
+
+  panel.textContent =
+    new Date().toLocaleTimeString() + " | " +
+    message + "\n" + panel.textContent;
+
+  console.log(message);
+  }
 async function saveSignal(data){
   try{
     const saved = await supabaseRequest("signals",{
