@@ -576,6 +576,196 @@ async function runCryptoTrend(){
 }
 
 /* SIGNAL DISPLAY */
+  /* TOP 10 CRYPTO SIGNAL SCANNER */
+
+let top10Results = {};
+let top10ScanBusy = false;
+
+async function scanOneCoin(symbol) {
+  try {
+    const [five, fifteen] = await Promise.all([
+      getCandles(symbol, "5m", 100),
+      getCandles(symbol, "15m", 100)
+    ]);
+
+    if (five.length < 30 || fifteen.length < 30) {
+      throw new Error("Not enough candles");
+    }
+
+    const c5 = five.map(c => Number(c[4]));
+    const c15 = fifteen.map(c => Number(c[4]));
+
+    const ema9_5 = calculateEMA(c5, 9);
+    const ema21_5 = calculateEMA(c5, 21);
+    const ema9_15 = calculateEMA(c15, 9);
+    const ema21_15 = calculateEMA(c15, 21);
+
+    const rsi = calculateRSI(c5, 14);
+    const atr = calculateATR(five, 14);
+
+    const last = five[five.length - 1];
+    const entry = Number(last[4]);
+
+    const volumes = five.slice(-21, -1).map(c => Number(c[5]));
+    const avgVolume = volumes.reduce((a, b) => a + b, 0) /
+      Math.max(volumes.length, 1);
+
+    const volumeOK = Number(last[5]) > avgVolume;
+
+    let signal = "WAIT";
+    let score = 0;
+
+    const bullish5 = ema9_5 > ema21_5 && entry > ema9_5;
+    const bullish15 = ema9_15 > ema21_15;
+
+    const bearish5 = ema9_5 < ema21_5 && entry < ema9_5;
+    const bearish15 = ema9_15 < ema21_15;
+
+    if (
+      bullish5 &&
+      bullish15 &&
+      rsi >= 52 &&
+      rsi <= 70 &&
+      volumeOK
+    ) {
+      signal = "BUY";
+      score = 85;
+    } else if (
+      bearish5 &&
+      bearish15 &&
+      rsi >= 30 &&
+      rsi <= 48 &&
+      volumeOK
+    ) {
+      signal = "SELL";
+      score = 85;
+    } else {
+      if (bullish5 && bullish15) score = 50;
+      else if (bearish5 && bearish15) score = 50;
+      else score = 25;
+    }
+
+    const risk = atr * 1.5;
+
+    let sl = null;
+    let tp1 = null;
+    let tp2 = null;
+    let tp3 = null;
+    let tp4 = null;
+
+    if (signal === "BUY") {
+      sl = entry - risk;
+      tp1 = entry + risk;
+      tp2 = entry + risk * 1.5;
+      tp3 = entry + risk * 2;
+      tp4 = entry + risk * 3;
+    }
+
+    if (signal === "SELL") {
+      sl = entry + risk;
+      tp1 = entry - risk;
+      tp2 = entry - risk * 1.5;
+      tp3 = entry - risk * 2;
+      tp4 = entry - risk * 3;
+    }
+
+    return {
+      symbol,
+      signal,
+      entry,
+      sl,
+      tp1,
+      tp2,
+      tp3,
+      tp4,
+      rsi,
+      score,
+      updated: timeNow()
+    };
+
+  } catch (error) {
+    console.error("Scanner error:", symbol, error);
+    return {
+      symbol,
+      signal: "ERROR",
+      updated: timeNow()
+    };
+  }
+}
+
+async function runTop10Scanner() {
+  if (top10ScanBusy) return;
+
+  top10ScanBusy = true;
+
+  try {
+    const results = await Promise.all(
+      SYMBOLS.map(symbol => scanOneCoin(symbol))
+    );
+
+    results.forEach(result => {
+      top10Results[result.symbol] = result;
+    });
+
+    renderRadar();
+
+  } catch (error) {
+    console.error("Top 10 Scanner:", error);
+  } finally {
+    top10ScanBusy = false;
+  }
+}
+
+function renderRadar() {
+  const rows = SYMBOLS.map(symbol => {
+    const x = top10Results[symbol];
+    const market = marketData[symbol];
+
+    if (!x) {
+      return `<tr>
+        <td><b>${symbol}</b></td>
+        <td>${market ? "$" + shortMoney(market.lastPrice) : "--"}</td>
+        <td><span class="pill wait">SCANNING</span></td>
+        <td colspan="9">Waiting for analysis...</td>
+      </tr>`;
+    }
+
+    const price = market ? "$" + shortMoney(market.lastPrice) : "--";
+
+    if (x.signal === "ERROR") {
+      return `<tr>
+        <td><b>${symbol}</b></td>
+        <td>${price}</td>
+        <td><span class="pill wait">ERROR</span></td>
+        <td colspan="9">Scan failed</td>
+      </tr>`;
+    }
+
+    const badgeClass =
+      x.signal === "BUY" ? "buy" :
+      x.signal === "SELL" ? "sell" : "wait";
+
+    const fmt = value =>
+      value == null ? "--" : "$" + shortMoney(value);
+
+    return `<tr>
+      <td><b>${symbol}</b></td>
+      <td>${price}</td>
+      <td><span class="pill ${badgeClass}">${x.signal}</span></td>
+      <td>${fmt(x.signal === "WAIT" ? null : x.entry)}</td>
+      <td>${fmt(x.sl)}</td>
+      <td>${fmt(x.tp1)}</td>
+      <td>${fmt(x.tp2)}</td>
+      <td>${fmt(x.tp3)}</td>
+      <td>${fmt(x.tp4)}</td>
+      <td>${x.rsi.toFixed(1)}</td>
+      <td>${x.score}/100</td>
+      <td>${x.updated}</td>
+    </tr>`;
+  }).join("");
+
+  $("radarTable").innerHTML = rows;
+}
 function setBadge(id,signal){
   const el=$(id);
   el.textContent=signal;
@@ -665,13 +855,22 @@ setInterval(()=>{
 /* STARTUP */
 async function startTradeAlgo(){
   renderBots();
+
   await checkDatabase();
   await loadMarket();
-  await Promise.all([runBTCMomentum(),runCryptoTrend()]);
+
+  await Promise.all([
+    runBTCMomentum(),
+    runCryptoTrend(),
+    runTop10Scanner()
+  ]);
+
   setInterval(loadMarket,3000);
   setInterval(runBTCMomentum,30000);
   setInterval(runCryptoTrend,60000);
+  setInterval(runTop10Scanner,60000);
 }
+
 startTradeAlgo();
 </script>
 </body>
