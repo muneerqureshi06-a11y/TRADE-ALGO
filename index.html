@@ -488,6 +488,7 @@ async function saveSignal(data){
     const signalRow = Array.isArray(saved) ? saved[0] : saved;
 
     console.log("Signal saved:",data.symbol,data.signal);
+    console.log("Saved Bot:",data.bot_name);
     console.log("Signal ID:",signalRow?.id);
     if(signalRow) await createPaperTrade(signalRow);
 
