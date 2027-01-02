@@ -463,8 +463,11 @@ async function checkDatabase(){
 }
 async function saveSignal(data){
   try{
-    await supabaseRequest("signals",{
+    const saved = await supabaseRequest("signals",{
       method:"POST",
+      headers:{
+        "Prefer":"return=representation"
+      },
       body:JSON.stringify({
         symbol:data.symbol,
         bot_name:data.bot_name,
@@ -474,14 +477,24 @@ async function saveSignal(data){
         stop_loss:data.sl,
         target_1:data.tp1,
         target_2:data.tp2,
+        target_3:data.tp3,
+        target_4:data.tp4,
         rsi:data.rsi,
         signal_strength:data.strength,
         status:"ACTIVE"
       })
     });
+
+    const signalRow = Array.isArray(saved) ? saved[0] : saved;
+
     console.log("Signal saved:",data.symbol,data.signal);
+    console.log("Signal ID:",signalRow?.id);
+
+    return signalRow;
+
   }catch(e){
     console.error("Signal save failed:",e.message);
+    return null;
   }
 }
 
