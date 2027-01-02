@@ -489,6 +489,7 @@ async function saveSignal(data){
 
     console.log("Signal saved:",data.symbol,data.signal);
     console.log("Signal ID:",signalRow?.id);
+    if(signalRow) await createPaperTrade(signalRow);
 
     return signalRow;
 
