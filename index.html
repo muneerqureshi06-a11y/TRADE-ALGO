@@ -89,6 +89,27 @@ border-radius:9px;color:#e9d88a;font-size:12px;line-height:1.6}
  h1{font-size:20px}
  .big{font-size:22px}
 }
+  .filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+
+.filter-btn {
+  background: #17231b;
+  color: #ffffff;
+  border: 1px solid #263b2d;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: #00e676;
+  color: #080d0b;
+  font-weight: bold;
+}
 </style>
 </head>
 <body>
@@ -173,6 +194,12 @@ border-radius:9px;color:#e9d88a;font-size:12px;line-height:1.6}
   </div>
 
   <h2 class="section-title">Market Radar · Top 10</h2>
+  <div class="filter-bar">
+  <button class="filter-btn active" onclick="filterRadar('ALL')">ALL</button>
+  <button class="filter-btn" onclick="filterRadar('BUY')">BUY</button>
+  <button class="filter-btn" onclick="filterRadar('SELL')">SELL</button>
+  <button class="filter-btn" onclick="filterRadar('WAIT')">WAIT</button>
+  </div>
   <div class="card table-wrap"><table>
     <thead><tr><th>PAIR</th><th>LAST PRICE</th><th>24H CHANGE</th><th>VOLUME</th></tr></thead>
     <tbody id="dashboardMarkets"><tr><td colspan="4" class="loader">Loading market data...</td></tr></tbody>
@@ -579,6 +606,7 @@ async function runCryptoTrend(){
   /* TOP 10 CRYPTO SIGNAL SCANNER */
 
 let top10Results = {};
+let radarFilter = "ALL";
 let top10ScanBusy = false;
 
 async function scanOneCoin(symbol) {
@@ -716,8 +744,23 @@ async function runTop10Scanner() {
   }
 }
 
+  function filterRadar(signal) {
+  radarFilter = signal;
+
+  document.querySelectorAll(".filter-btn").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.textContent.trim() === signal
+    );
+  });
+
+  renderRadar();
+  }
 function renderRadar() {
-  const rows = SYMBOLS.map(symbol => {
+  const rows = SYMBOLS.filter(symbol => {
+  const x = top10Results[symbol];
+  return radarFilter === "ALL" || (x && x.signal === radarFilter);
+}).map(symbol => {
     const x = top10Results[symbol];
     const market = marketData[symbol];
 
